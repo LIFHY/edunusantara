@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduNusantara - Fun Games</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Logo Area -->
+            <div class="logo-area">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-brand">Edu<span class="logo-highlight">Nusantara</span></span>
+                        <span class="logo-tagline">Platform SMP</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Main Navigation Menu -->
+            <ul class="nav-main-menu">
+                <li><a href="index.html" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a></li>
+                <li><a href="matematika.html" class="nav-link">
+                    <i class="fas fa-calculator"></i>
+                    <span>Matematika</span>
+                </a></li>
+                <li><a href="ppkn.html" class="nav-link">
+                    <i class="fas fa-landmark"></i>
+                    <span>PPKn</span>
+                </a></li>
+                <li><a href="fungames.html" class="nav-link active">
+                    <i class="fas fa-gamepad"></i>
+                    <span>Fun Games</span>
+                </a></li>
+                <li><a href="profile.html" class="nav-link">
+                    <i class="fas fa-user"></i>
+                    <span>Profil</span>
+                </a></li>
+            </ul>
+
+            <!-- Nav Actions -->
+            <div class="nav-actions">
+                <button class="btn-notification" id="notification-btn" title="Notifikasi">
+                    <i class="fas fa-bell"></i>
+                </button>
+                <button class="btn-theme-toggle" id="theme-toggle" title="Toggle Light/Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <section id="fun-games" class="page active">
+            <!-- Page Header with Hero -->
+            <div class="games-page-header">
+                <div class="header-content">
+                    <h1 class="header-title">🎮 <span class="gradient-text">Fun Learning Games</span></h1>
+                    <p class="header-subtitle">Belajar sambil bermain dan tingkatkan skor kamu!</p>
+                    <p class="header-description">Pilih game favorit dan tantang diri kamu dalam petualangan belajar yang seru dan menyenangkan.</p>
+                </div>
+                <div class="header-decoration">
+                    <div class="decoration-ball ball-1">🎯</div>
+                    <div class="decoration-ball ball-2">🧠</div>
+                    <div class="decoration-ball ball-3">⚡</div>
+                </div>
+            </div>
+
+            <!-- Game Selection -->
+            <div id="game-selection" class="games-section">
+                <div class="games-grid">
+                    <div class="game-card quiz-battle-card" onclick="startQuizBattleGame()">
+                        <div class="card-header">
+                            <div class="game-icon-large">🎯</div>
+                            <div class="card-badge">Strategy</div>
+                        </div>
+                        <div class="card-body">
+                            <h3>Quiz Battle</h3>
+                            <p class="game-description">Bermain tic-tac-toe sambil menjawab pertanyaan Matematika & PPKn</p>
+                            <div class="difficulty-bar">
+                                <span class="difficulty-label">Tingkat Kesulitan:</span>
+                                <div class="difficulty-stars">
+                                    <span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-stats">
+                            <div class="stat-item">
+                                <div class="stat-icon">🏆</div>
+                                <div class="stat-text">
+                                    <span class="stat-label">Best Score</span>
+                                    <span class="stat-value" id="quiz-battle-best-page">0</span>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">🎮</div>
+                                <div class="stat-text">
+                                    <span class="stat-label">Times Played</span>
+                                    <span class="stat-value" id="quiz-battle-played-page">0</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-game btn-primary">▶ Main Sekarang</button>
+                    </div>
+
+                    <div class="game-card memory-card" onclick="startMemoryMatchGame()">
+                        <div class="card-header">
+                            <div class="game-icon-large">🧠</div>
+                            <div class="card-badge">Memory</div>
+                        </div>
+                        <div class="card-body">
+                            <h3>Memory Match</h3>
+                            <p class="game-description">Cocokkan kartu rumus dengan jawaban yang tepat</p>
+                            <div class="difficulty-bar">
+                                <span class="difficulty-label">Tingkat Kesulitan:</span>
+                                <div class="difficulty-stars">
+                                    <span class="star">⭐</span><span class="star">⭐</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-stats">
+                            <div class="stat-item">
+                                <div class="stat-icon">⏱️</div>
+                                <div class="stat-text">
+                                    <span class="stat-label">Best Time</span>
+                                    <span class="stat-value" id="memory-best-page">-</span>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">🎮</div>
+                                <div class="stat-text">
+                                    <span class="stat-label">Times Played</span>
+                                    <span class="stat-value" id="memory-played-page">0</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-game btn-secondary">▶ Main Sekarang</button>
+                    </div>
+
+                    <div class="game-card speed-card" onclick="startSpeedQuizGame()">
+                        <div class="card-header">
+                            <div class="game-icon-large">⚡</div>
+                            <div class="card-badge">Speed</div>
+                        </div>
+                        <div class="card-body">
+                            <h3>Speed Quiz</h3>
+                            <p class="game-description">Jawab soal sebanyak mungkin dalam 60 detik</p>
+                            <div class="difficulty-bar">
+                                <span class="difficulty-label">Tingkat Kesulitan:</span>
+                                <div class="difficulty-stars">
+                                    <span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-stats">
+                            <div class="stat-item">
+                                <div class="stat-icon">🔥</div>
+                                <div class="stat-text">
+                                    <span class="stat-label">Best Score</span>
+                                    <span class="stat-value" id="speed-best-page">0</span>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">🎮</div>
+                                <div class="stat-text">
+                                    <span class="stat-label">Times Played</span>
+                                    <span class="stat-value" id="speed-played-page">0</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-game btn-accent">▶ Main Sekarang</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Battle Game Area -->
+            <div id="quiz-battle-area" class="game-play-area" style="display: none;">
+                <button class="btn btn-back" onclick="backToGameSelection()">← Kembali</button>
+                <div class="quiz-battle-container">
+                    <h2>🎯 Quiz Battle</h2>
+                    <div class="battle-info">
+                        <div>
+                            <p>Giliran:</p>
+                            <h3 id="current-turn" class="player-x">X (Kamu)</h3>
+                        </div>
+                        <div>
+                            <p>Score:</p>
+                            <h3 id="battle-score">0 - 0</h3>
+                        </div>
+                    </div>
+                    <div class="tic-tac-toe-board" id="battle-board"></div>
+                    <div id="battle-question-area"></div>
+                    <div id="battle-result-area"></div>
+                </div>
+            </div>
+
+            <!-- Memory Match Game Area -->
+            <div id="memory-match-area" class="game-play-area" style="display: none;">
+                <button class="btn btn-back" onclick="backToGameSelection()">← Kembali</button>
+                <div class="memory-game-container">
+                    <h2>🧠 Memory Match</h2>
+                    <div class="memory-stats">
+                        <div>⏱️ Waktu<br><strong id="memory-timer-display">0s</strong></div>
+                        <div>🎯 Moves<br><strong id="memory-moves-display">0</strong></div>
+                        <div>✅ Matched<br><strong id="memory-matched-display">0/8</strong></div>
+                    </div>
+                    <div class="memory-board" id="memory-board"></div>
+                </div>
+            </div>
+
+            <!-- Speed Quiz Game Area -->
+            <div id="speed-quiz-area" class="game-play-area" style="display: none;">
+                <button class="btn btn-back" onclick="backToGameSelection()">← Kembali</button>
+                <div class="speed-quiz-container">
+                    <h2>⚡ Speed Quiz</h2>
+                    <div class="speed-timer" id="speed-timer-display">60s</div>
+                    <div class="speed-score">
+                        <div>💯 Score<br><strong id="speed-score-display">0</strong></div>
+                        <div>✅ Benar<br><strong id="speed-correct-display">0</strong></div>
+                        <div>❌ Salah<br><strong id="speed-wrong-display">0</strong></div>
+                    </div>
+                    <div id="speed-question-area"></div>
+                </div>
+            </div>
+
+            <!-- Tips & Benefits Section -->
+            <div class="games-tips-section" id="game-selection">
+                <div class="tips-container">
+                    <h2 class="tips-title">💡 Tips untuk Bermain Lebih Baik</h2>
+                    <div class="tips-grid">
+                        <div class="tip-card">
+                            <div class="tip-icon">🧠</div>
+                            <h4>Fokus & Konsentrasi</h4>
+                            <p>Mainkan game di tempat yang tenang dan bebas gangguan untuk hasil maksimal.</p>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-icon">⏰</div>
+                            <h4>Atur Waktu Bermain</h4>
+                            <p>Bermain secara rutin 15-20 menit setiap hari lebih efektif daripada lama sekali.</p>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-icon">🎯</div>
+                            <h4>Mulai dari Mudah</h4>
+                            <p>Mulai dengan tingkat kesulitan rendah dan tingkatkan seiring waktu untuk pembelajaran optimal.</p>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-icon">🏆</div>
+                            <h4>Berikan yang Terbaik</h4>
+                            <p>Jangan terburu-buru, pahami setiap pertanyaan dan pelajari materi yang salah.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leaderboard Section -->
+            <div class="games-leaderboard-section" id="game-selection">
+                <h2 class="leaderboard-title">🏆 Leaderboard Minggu Ini</h2>
+                <div class="leaderboard-container">
+                    <table class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>Peringkat</th>
+                                <th>Nama Pemain</th>
+                                <th>Game Favorit</th>
+                                <th>Skor Total</th>
+                                <th>Waktu Bermain</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="top-rank">
+                                <td class="rank-number">🥇</td>
+                                <td class="player-name">Ahmad Rifki</td>
+                                <td class="game-type">Quiz Battle</td>
+                                <td class="score-value">2,850</td>
+                                <td class="time-played">8.5 jam</td>
+                            </tr>
+                            <tr>
+                                <td class="rank-number">🥈</td>
+                                <td class="player-name">Siti Nurhaliza</td>
+                                <td class="game-type">Memory Match</td>
+                                <td class="score-value">2,670</td>
+                                <td class="time-played">6.2 jam</td>
+                            </tr>
+                            <tr>
+                                <td class="rank-number">🥉</td>
+                                <td class="player-name">Budi Santoso</td>
+                                <td class="game-type">Speed Quiz</td>
+                                <td class="score-value">2,450</td>
+                                <td class="time-played">7.1 jam</td>
+                            </tr>
+                            <tr>
+                                <td class="rank-number">4</td>
+                                <td class="player-name">Ratna Wijaya</td>
+                                <td class="game-type">Quiz Battle</td>
+                                <td class="score-value">2,280</td>
+                                <td class="time-played">5.8 jam</td>
+                            </tr>
+                            <tr>
+                                <td class="rank-number">5</td>
+                                <td class="player-name">Irvan Hidayat</td>
+                                <td class="game-type">Memory Match</td>
+                                <td class="score-value">2,150</td>
+                                <td class="time-played">6.9 jam</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

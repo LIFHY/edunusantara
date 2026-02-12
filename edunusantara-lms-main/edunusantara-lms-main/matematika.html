@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematika - EduNusantara SMP</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-area">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-brand">Edu<span class="logo-highlight">Nusantara</span></span>
+                        <span class="logo-tagline">Platform SMP</span>
+                    </div>
+                </a>
+            </div>
+
+            <ul class="nav-main-menu">
+                <li><a href="index.html" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a></li>
+                <li><a href="matematika.html" class="nav-link active">
+                    <i class="fas fa-calculator"></i>
+                    <span>Matematika</span>
+                </a></li>
+                <li><a href="ppkn.html" class="nav-link">
+                    <i class="fas fa-landmark"></i>
+                    <span>PPKn</span>
+                </a></li>
+                <li><a href="fungames.html" class="nav-link">
+                    <i class="fas fa-gamepad"></i>
+                    <span>Fun Games</span>
+                </a></li>
+                <li><a href="profile.html" class="nav-link">
+                    <i class="fas fa-user"></i>
+                    <span>Profil</span>
+                </a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="btn-notification" id="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge" id="notification-count">0</span>
+                </button>
+                
+                <button class="btn-theme-toggle" id="theme-toggle" title="Toggle Light/Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                
+                <div class="user-menu-mini">
+                    <div class="user-avatar-mini">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </div>
+
+            <button class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Subject Hero -->
+        <section class="subject-hero">
+            <div class="subject-hero-content">
+                <div class="subject-icon-large math-gradient">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <div class="subject-info">
+                    <h1 class="subject-title">Matematika SMP</h1>
+                    <p class="subject-description">Bilangan, Aljabar, Geometri, dan Statistika untuk SMP</p>
+                    <div class="subject-meta">
+                        <span><i class="fas fa-book"></i> 15 Bab</span>
+                        <span><i class="fas fa-clock"></i> ~30 Jam</span>
+                        <span><i class="fas fa-star"></i> Rating 4.8</span>
+                    </div>
+                </div>
+            </div>
+            <div class="subject-progress-card">
+                <h3>Progress Kamu</h3>
+                <div class="circular-progress">
+                    <svg width="120" height="120">
+                        <circle cx="60" cy="60" r="54" stroke="var(--bg-tertiary)" stroke-width="8" fill="none"/>
+                        <circle id="math-progress-circle" cx="60" cy="60" r="54" stroke="var(--math)" stroke-width="8" fill="none" 
+                                stroke-dasharray="339.292" stroke-dashoffset="339.292" transform="rotate(-90 60 60)"/>
+                    </svg>
+                    <div class="progress-text">
+                        <span class="progress-value" id="math-overall-progress">0%</span>
+                    </div>
+                </div>
+                <p class="progress-label">Dari total materi</p>
+            </div>
+        </section>
+
+        <!-- Class Selector -->
+        <section class="class-selector-horizontal">
+            <h2>
+                <i class="fas fa-layer-group"></i>
+                Pilih Kelas
+            </h2>
+            <div class="class-tabs">
+                <button class="class-tab active" data-class="7" onclick="switchClass(7)">
+                    <span class="class-number">7</span>
+                    <span class="class-label">Kelas 7</span>
+                </button>
+                <button class="class-tab" data-class="8" onclick="switchClass(8)">
+                    <span class="class-number">8</span>
+                    <span class="class-label">Kelas 8</span>
+                </button>
+                <button class="class-tab" data-class="9" onclick="switchClass(9)">
+                    <span class="class-number">9</span>
+                    <span class="class-label">Kelas 9</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Content Tabs - DIPERBAIKI: Hanya 2 tab -->
+        <section class="content-tabs-section">
+            <div class="content-tabs">
+                <button class="content-tab active" data-tab="materi" onclick="switchTab('materi')">
+                    <i class="fas fa-book-open"></i>
+                    <span>Materi</span>
+                </button>
+                <button class="content-tab" data-tab="latihan" onclick="switchTab('latihan')">
+                    <i class="fas fa-pencil-alt"></i>
+                    <span>Latihan Soal</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Materi Content (Kelas 7) -->
+        <section id="materi-kelas-7" class="materi-content active">
+            <div class="materi-header">
+                <h2><i class="fas fa-book"></i> Materi Matematika Kelas 7</h2>
+                <p>Pelajari konsep dasar matematika untuk siswa SMP kelas 7</p>
+            </div>
+
+            <div class="bab-list">
+                <!-- Bab 1 -->
+                <div class="bab-card">
+                    <div class="bab-header" onclick="toggleBab(this)">
+                        <div class="bab-title">
+                            <span class="bab-number">01</span>
+                            <div>
+                                <h3>Bilangan Bulat</h3>
+                                <p>Operasi hitung bilangan bulat dan sifat-sifatnya</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="bab-content">
+                        <div class="materi-text">
+                            <h4>Pengertian Bilangan Bulat</h4>
+                            <p>Bilangan bulat adalah himpunan bilangan yang terdiri dari bilangan bulat negatif, nol, dan bilangan bulat positif. Bilangan bulat dapat ditulis sebagai: {..., -3, -2, -1, 0, 1, 2, 3, ...}</p>
+                            
+                            <h4>Operasi Hitung Bilangan Bulat</h4>
+                            <p><strong>1. Penjumlahan:</strong></p>
+                            <ul>
+                                <li>Positif + Positif = Positif (contoh: 5 + 3 = 8)</li>
+                                <li>Negatif + Negatif = Negatif (contoh: -5 + (-3) = -8)</li>
+                                <li>Positif + Negatif = Lihat mana yang lebih besar (contoh: 5 + (-3) = 2)</li>
+                            </ul>
+
+                            <p><strong>2. Pengurangan:</strong></p>
+                            <ul>
+                                <li>Pengurangan sama dengan penjumlahan dengan lawan bilangan</li>
+                                <li>Contoh: 5 - 3 = 5 + (-3) = 2</li>
+                                <li>Contoh: -5 - (-3) = -5 + 3 = -2</li>
+                            </ul>
+
+                            <p><strong>3. Perkalian dan Pembagian:</strong></p>
+                            <ul>
+                                <li>Positif × Positif = Positif</li>
+                                <li>Negatif × Negatif = Positif</li>
+                                <li>Positif × Negatif = Negatif</li>
+                                <li>Negatif × Positif = Negatif</li>
+                            </ul>
+
+                            <h4>Contoh Soal</h4>
+                            <div class="example-box">
+                                <p><strong>Soal 1:</strong> Hitunglah: 15 + (-8) - 3</p>
+                                <p><strong>Jawab:</strong></p>
+                                <p>15 + (-8) - 3 = 15 - 8 - 3 = 7 - 3 = 4</p>
+                                
+                                <p><strong>Soal 2:</strong> Hitunglah: (-6) × 4 + 12</p>
+                                <p><strong>Jawab:</strong></p>
+                                <p>(-6) × 4 + 12 = -24 + 12 = -12</p>
+                            </div>
+
+                            <!-- KUIS PER BAB -->
+                            <div class="bab-quiz-section">
+                                <div class="quiz-status" id="quiz-status-matematika-7-1">
+                                    <i class="fas fa-trophy"></i>
+                                    <span>Nilai Kuis: <strong id="quiz-score-matematika-7-1">-</strong></span>
+                                </div>
+                                <div class="quiz-actions">
+                                    <button class="btn-quiz-start" onclick="startBabQuiz('matematika', 7, 1)">
+                                        <i class="fas fa-play-circle"></i> Kerjakan Kuis Bab 1
+                                    </button>
+                                    <button class="btn-quiz-detail" onclick="showQuizDetails('matematika', 7, 1)">
+                                        <i class="fas fa-info-circle"></i> Detail Kuis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-primary" onclick="markAsComplete('matematika', '7', '1')">
+                            <i class="fas fa-check"></i> Tandai Selesai
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bab 2 -->
+                <div class="bab-card">
+                    <div class="bab-header" onclick="toggleBab(this)">
+                        <div class="bab-title">
+                            <span class="bab-number">02</span>
+                            <div>
+                                <h3>Pecahan</h3>
+                                <p>Operasi hitung pecahan biasa, campuran, dan desimal</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="bab-content">
+                        <div class="materi-text">
+                            <h4>Jenis-Jenis Pecahan</h4>
+                            <p><strong>1. Pecahan Biasa:</strong> Ditulis dalam bentuk a/b, dimana a adalah pembilang dan b adalah penyebut.</p>
+                            <p>Contoh: 1/2, 3/4, 5/8</p>
+
+                            <p><strong>2. Pecahan Campuran:</strong> Gabungan bilangan bulat dan pecahan biasa.</p>
+                            <p>Contoh: 1 1/2, 2 3/4, 3 1/3</p>
+
+                            <p><strong>3. Pecahan Desimal:</strong> Pecahan yang penyebutnya adalah 10, 100, 1000, dst.</p>
+                            <p>Contoh: 0.5, 0.75, 1.25</p>
+
+                            <h4>Operasi Penjumlahan dan Pengurangan Pecahan</h4>
+                            <p>Untuk menjumlahkan atau mengurangkan pecahan, penyebutnya harus disamakan terlebih dahulu.</p>
+                            
+                            <div class="example-box">
+                                <p><strong>Contoh:</strong></p>
+                                <p>1/2 + 1/4 = 2/4 + 1/4 = 3/4</p>
+                                <p>3/5 - 1/3 = 9/15 - 5/15 = 4/15</p>
+                            </div>
+
+                            <h4>Operasi Perkalian dan Pembagian Pecahan</h4>
+                            <p><strong>Perkalian:</strong> Kalikan pembilang dengan pembilang, penyebut dengan penyebut.</p>
+                            <p>Contoh: 2/3 × 3/4 = 6/12 = 1/2</p>
+
+                            <p><strong>Pembagian:</strong> Balik pecahan kedua, lalu kalikan.</p>
+                            <p>Contoh: 2/3 ÷ 1/4 = 2/3 × 4/1 = 8/3 = 2 2/3</p>
+
+                            <!-- KUIS PER BAB -->
+                            <div class="bab-quiz-section">
+                                <div class="quiz-status" id="quiz-status-matematika-7-2">
+                                    <i class="fas fa-trophy"></i>
+                                    <span>Nilai Kuis: <strong id="quiz-score-matematika-7-2">-</strong></span>
+                                </div>
+                                <div class="quiz-actions">
+                                    <button class="btn-quiz-start" onclick="startBabQuiz('matematika', 7, 2)">
+                                        <i class="fas fa-play-circle"></i> Kerjakan Kuis Bab 2
+                                    </button>
+                                    <button class="btn-quiz-detail" onclick="showQuizDetails('matematika', 7, 2)">
+                                        <i class="fas fa-info-circle"></i> Detail Kuis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-primary" onclick="markAsComplete('matematika', '7', '2')">
+                            <i class="fas fa-check"></i> Tandai Selesai
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bab 3 -->
+                <div class="bab-card">
+                    <div class="bab-header" onclick="toggleBab(this)">
+                        <div class="bab-title">
+                            <span class="bab-number">03</span>
+                            <div>
+                                <h3>Himpunan</h3>
+                                <p>Konsep himpunan dan diagram Venn</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="bab-content">
+                        <div class="materi-text">
+                            <h4>Pengertian Himpunan</h4>
+                            <p>Himpunan adalah kumpulan objek yang memiliki karakteristik yang sama dan terdefinisi dengan jelas.</p>
+                            
+                            <h4>Cara Menyatakan Himpunan</h4>
+                            <p><strong>1. Dengan kata-kata:</strong></p>
+                            <p>A adalah himpunan bilangan asli kurang dari 6</p>
+
+                            <p><strong>2. Dengan notasi pembentuk himpunan:</strong></p>
+                            <p>A = {x | x adalah bilangan asli kurang dari 6}</p>
+
+                            <p><strong>3. Dengan mendaftar anggotanya:</strong></p>
+                            <p>A = {1, 2, 3, 4, 5}</p>
+
+                            <h4>Operasi Himpunan</h4>
+                            <p><strong>1. Irisan (∩):</strong> Anggota yang ada di kedua himpunan</p>
+                            <p>Jika A = {1, 2, 3} dan B = {2, 3, 4}, maka A ∩ B = {2, 3}</p>
+
+                            <p><strong>2. Gabungan (∪):</strong> Semua anggota dari kedua himpunan</p>
+                            <p>A ∪ B = {1, 2, 3, 4}</p>
+
+                            <p><strong>3. Selisih (-):</strong> Anggota yang ada di A tetapi tidak di B</p>
+                            <p>A - B = {1}</p>
+
+                            <div class="example-box">
+                                <p><strong>Contoh Soal:</strong></p>
+                                <p>Dari 40 siswa, 25 suka matematika, 20 suka fisika, dan 10 suka keduanya. Berapa siswa yang tidak suka keduanya?</p>
+                                <p><strong>Jawab:</strong></p>
+                                <p>Suka matematika saja = 25 - 10 = 15</p>
+                                <p>Suka fisika saja = 20 - 10 = 10</p>
+                                <p>Suka keduanya = 10</p>
+                                <p>Tidak suka keduanya = 40 - (15 + 10 + 10) = 5 siswa</p>
+                            </div>
+
+                            <!-- KUIS PER BAB -->
+                            <div class="bab-quiz-section">
+                                <div class="quiz-status" id="quiz-status-matematika-7-3">
+                                    <i class="fas fa-trophy"></i>
+                                    <span>Nilai Kuis: <strong id="quiz-score-matematika-7-3">-</strong></span>
+                                </div>
+                                <div class="quiz-actions">
+                                    <button class="btn-quiz-start" onclick="startBabQuiz('matematika', 7, 3)">
+                                        <i class="fas fa-play-circle"></i> Kerjakan Kuis Bab 3
+                                    </button>
+                                    <button class="btn-quiz-detail" onclick="showQuizDetails('matematika', 7, 3)">
+                                        <i class="fas fa-info-circle"></i> Detail Kuis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-primary" onclick="markAsComplete('matematika', '7', '3')">
+                            <i class="fas fa-check"></i> Tandai Selesai
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materi Content (Kelas 8) -->
+        <section id="materi-kelas-8" class="materi-content">
+            <div class="materi-header">
+                <h2><i class="fas fa-book"></i> Materi Matematika Kelas 8</h2>
+                <p>Tingkatkan kemampuan matematika dengan materi kelas 8</p>
+            </div>
+
+            <div class="bab-list">
+                <!-- Bab 1 Kelas 8 -->
+                <div class="bab-card">
+                    <div class="bab-header" onclick="toggleBab(this)">
+                        <div class="bab-title">
+                            <span class="bab-number">01</span>
+                            <div>
+                                <h3>Persamaan Linear Dua Variabel</h3>
+                                <p>SPLDV dan penerapannya dalam kehidupan</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="bab-content">
+                        <div class="materi-text">
+                            <h4>Pengertian SPLDV</h4>
+                            <p>Sistem Persamaan Linear Dua Variabel (SPLDV) adalah dua persamaan linear yang memiliki dua variabel berbeda.</p>
+                            
+                            <p><strong>Bentuk umum:</strong></p>
+                            <p>ax + by = c</p>
+                            <p>dx + ey = f</p>
+
+                            <h4>Metode Penyelesaian SPLDV</h4>
+                            <p><strong>1. Metode Substitusi:</strong></p>
+                            <ul>
+                                <li>Nyatakan salah satu variabel dari persamaan pertama</li>
+                                <li>Substitusikan ke persamaan kedua</li>
+                                <li>Selesaikan untuk mendapat nilai variabel</li>
+                            </ul>
+
+                            <p><strong>2. Metode Eliminasi:</strong></p>
+                            <ul>
+                                <li>Samakan koefisien salah satu variabel</li>
+                                <li>Kurangkan atau jumlahkan kedua persamaan</li>
+                                <li>Selesaikan untuk mendapat nilai variabel</li>
+                            </ul>
+
+                            <div class="example-box">
+                                <p><strong>Contoh Soal:</strong></p>
+                                <p>Selesaikan: 2x + y = 8 dan x - y = 1</p>
+                                <p><strong>Jawab (Metode Eliminasi):</strong></p>
+                                <p>2x + y = 8</p>
+                                <p>x - y = 1</p>
+                                <p>──────── +</p>
+                                <p>3x = 9</p>
+                                <p>x = 3</p>
+                                <p>Substitusi ke x - y = 1:</p>
+                                <p>3 - y = 1</p>
+                                <p>y = 2</p>
+                                <p>Jadi, x = 3 dan y = 2</p>
+                            </div>
+
+                            <!-- KUIS PER BAB -->
+                            <div class="bab-quiz-section">
+                                <div class="quiz-status" id="quiz-status-matematika-8-1">
+                                    <i class="fas fa-trophy"></i>
+                                    <span>Nilai Kuis: <strong id="quiz-score-matematika-8-1">-</strong></span>
+                                </div>
+                                <div class="quiz-actions">
+                                    <button class="btn-quiz-start" onclick="startBabQuiz('matematika', 8, 1)">
+                                        <i class="fas fa-play-circle"></i> Kerjakan Kuis Bab 1
+                                    </button>
+                                    <button class="btn-quiz-detail" onclick="showQuizDetails('matematika', 8, 1)">
+                                        <i class="fas fa-info-circle"></i> Detail Kuis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-primary" onclick="markAsComplete('matematika', '8', '1')">
+                            <i class="fas fa-check"></i> Tandai Selesai
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bab 2 Kelas 8 -->
+                <div class="bab-card">
+                    <div class="bab-header" onclick="toggleBab(this)">
+                        <div class="bab-title">
+                            <span class="bab-number">02</span>
+                            <div>
+                                <h3>Teorema Pythagoras</h3>
+                                <p>Hubungan sisi-sisi segitiga siku-siku</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="bab-content">
+                        <div class="materi-text">
+                            <h4>Bunyi Teorema Pythagoras</h4>
+                            <p>Dalam segitiga siku-siku, kuadrat panjang sisi miring (hipotenusa) sama dengan jumlah kuadrat panjang sisi-sisi lainnya.</p>
+                            
+                            <p><strong>Rumus:</strong> c² = a² + b²</p>
+                            <p>dimana c = sisi miring, a dan b = sisi siku-siku</p>
+
+                            <h4>Triple Pythagoras</h4>
+                            <p>Kelompok tiga bilangan yang memenuhi teorema Pythagoras:</p>
+                            <ul>
+                                <li>3, 4, 5 (dan kelipatannya: 6, 8, 10)</li>
+                                <li>5, 12, 13 (dan kelipatannya)</li>
+                                <li>8, 15, 17 (dan kelipatannya)</li>
+                                <li>7, 24, 25 (dan kelipatannya)</li>
+                            </ul>
+
+                            <h4>Penerapan Teorema Pythagoras</h4>
+                            <div class="example-box">
+                                <p><strong>Contoh 1:</strong> Mencari sisi miring</p>
+                                <p>Sebuah segitiga siku-siku memiliki panjang sisi 3 cm dan 4 cm. Tentukan panjang sisi miringnya!</p>
+                                <p><strong>Jawab:</strong></p>
+                                <p>c² = a² + b²</p>
+                                <p>c² = 3² + 4²</p>
+                                <p>c² = 9 + 16 = 25</p>
+                                <p>c = √25 = 5 cm</p>
+
+                                <p><strong>Contoh 2:</strong> Mencari sisi siku-siku</p>
+                                <p>Sisi miring = 13 cm, salah satu sisi = 5 cm. Tentukan sisi lainnya!</p>
+                                <p><strong>Jawab:</strong></p>
+                                <p>a² = c² - b²</p>
+                                <p>a² = 13² - 5²</p>
+                                <p>a² = 169 - 25 = 144</p>
+                                <p>a = √144 = 12 cm</p>
+                            </div>
+
+                            <!-- KUIS PER BAB -->
+                            <div class="bab-quiz-section">
+                                <div class="quiz-status" id="quiz-status-matematika-8-2">
+                                    <i class="fas fa-trophy"></i>
+                                    <span>Nilai Kuis: <strong id="quiz-score-matematika-8-2">-</strong></span>
+                                </div>
+                                <div class="quiz-actions">
+                                    <button class="btn-quiz-start" onclick="startBabQuiz('matematika', 8, 2)">
+                                        <i class="fas fa-play-circle"></i> Kerjakan Kuis Bab 2
+                                    </button>
+                                    <button class="btn-quiz-detail" onclick="showQuizDetails('matematika', 8, 2)">
+                                        <i class="fas fa-info-circle"></i> Detail Kuis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-primary" onclick="markAsComplete('matematika', '8', '2')">
+                            <i class="fas fa-check"></i> Tandai Selesai
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bab 3 Kelas 8 -->
+                <div class="bab-card">
+                    <div class="bab-header" onclick="toggleBab(this)">
+                        <div class="bab-title">
+                            <span class="bab-number">03</span>
+                            <div>
+                                <h3>Lingkaran</h3>
+                                <p>Unsur-unsur dan keliling lingkaran</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="bab-content">
+                        <div class="materi-text">
+                            <h4>Unsur-Unsur Lingkaran</h4>
+                            <ul>
+                                <li><strong>Titik Pusat:</strong> Titik yang berada di tengah lingkaran</li>
+                                <li><strong>Jari-jari (r):</strong> Jarak dari titik pusat ke tepi lingkaran</li>
+                                <li><strong>Diameter (d):</strong> Tali busur terpanjang yang melalui titik pusat (d = 2r)</li>
+                                <li><strong>Tali Busur:</strong> Garis yang menghubungkan dua titik pada lingkaran</li>
+                                <li><strong>Busur:</strong> Garis lengkung pada keliling lingkaran</li>
+                                <li><strong>Juring:</strong> Daerah lingkaran yang dibatasi oleh dua jari-jari dan busur</li>
+                                <li><strong>Tembereng:</strong> Daerah lingkaran yang dibatasi oleh tali busur dan busur</li>
+                            </ul>
+
+                            <h4>Keliling dan Luas Lingkaran</h4>
+                            <p><strong>Keliling Lingkaran:</strong></p>
+                            <p>K = 2πr atau K = πd</p>
+                            <p>dimana π ≈ 3,14 atau 22/7</p>
+
+                            <p><strong>Luas Lingkaran:</strong></p>
+                            <p>L = πr²</p>
+
+                            <div class="example-box">
+                                <p><strong>Contoh Soal:</strong></p>
+                                <p>Sebuah lingkaran memiliki jari-jari 7 cm. Tentukan keliling dan luasnya!</p>
+                                <p><strong>Jawab:</strong></p>
+                                <p>Keliling = 2πr = 2 × 22/7 × 7 = 44 cm</p>
+                                <p>Luas = πr² = 22/7 × 7² = 22/7 × 49 = 154 cm²</p>
+                            </div>
+
+                            <h4>Sudut Pusat dan Sudut Keliling</h4>
+                            <p>Sudut pusat adalah dua kali sudut keliling yang menghadap busur yang sama.</p>
+                            <p>∠Pusat = 2 × ∠Keliling</p>
+
+                            <!-- KUIS PER BAB -->
+                            <div class="bab-quiz-section">
+                                <div class="quiz-status" id="quiz-status-matematika-8-3">
+                                    <i class="fas fa-trophy"></i>
+                                    <span>Nilai Kuis: <strong id="quiz-score-matematika-8-3">-</strong></span>
+                                </div>
+                                <div class="quiz-actions">
+                                    <button class="btn-quiz-start" onclick="startBabQuiz('matematika', 8, 3)">
+                                        <i class="fas fa-play-circle"></i> Kerjakan Kuis Bab 3
+                                    </button>
+                                    <button class="btn-quiz-detail" onclick="showQuizDetails('matematika', 8, 3)">
+                                        <i class="fas fa-info-circle"></i> Detail Kuis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-primary" onclick="markAsComplete('matematika', '8', '3')">
+                            <i class="fas fa-check"></i> Tandai Selesai
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materi Content (Kelas 9) -->
+        <section id="materi-kelas-9" class="materi-content">
+            <div class="materi-header">
+                <h2><i class="fas fa-book"></i> Materi Matematika Kelas 9</h2>
+                <p>Persiapan menghadapi ujian akhir SMP</p>
+            </div>
+
+            <div class="bab-list">
+                <!-- Bab 1 Kelas 9 -->
+                <div class="bab-card">
+                    <div class="bab-header" onclick="toggleBab(this)">
+                        <div class="bab-title">
+                            <span class="bab-number">01</span>
+                            <div>
+                                <h3>Perpangkatan dan Bentuk Akar</h3>
+                                <p>Sifat-sifat bilangan berpangkat dan operasi bentuk akar</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="bab-content">
+                        <div class="materi-text">
+                            <h4>Bilangan Berpangkat</h4>
+                            <p>Bilangan berpangkat adalah perkalian berulang dari suatu bilangan.</p>
+                            <p>a^n = a × a × a × ... × a (sebanyak n kali)</p>
+
+                            <h4>Sifat-Sifat Bilangan Berpangkat</h4>
+                            <ul>
+                                <li>a^m × a^n = a^(m+n)</li>
+                                <li>a^m ÷ a^n = a^(m-n)</li>
+                                <li>(a^m)^n = a^(m×n)</li>
+                                <li>a^0 = 1 (untuk a ≠ 0)</li>
+                                <li>a^(-n) = 1/a^n</li>
+                                <li>(ab)^n = a^n × b^n</li>
+                            </ul>
+
+                            <h4>Bentuk Akar</h4>
+                            <p>Bentuk akar adalah bilangan yang dinyatakan dalam bentuk √a, dimana a ≥ 0.</p>
+
+                            <p><strong>Sifat-Sifat Bentuk Akar:</strong></p>
+                            <ul>
+                                <li>√(a × b) = √a × √b</li>
+                                <li>√(a/b) = √a / √b</li>
+                                <li>√a² = a (untuk a ≥ 0)</li>
+                                <li>a√b + c√b = (a + c)√b</li>
+                            </ul>
+
+                            <div class="example-box">
+                                <p><strong>Contoh 1: Bilangan Berpangkat</strong></p>
+                                <p>Sederhanakan: 2³ × 2⁴</p>
+                                <p><strong>Jawab:</strong></p>
+                                <p>2³ × 2⁴ = 2^(3+4) = 2⁷ = 128</p>
+
+                                <p><strong>Contoh 2: Bentuk Akar</strong></p>
+                                <p>Sederhanakan: √50</p>
+                                <p><strong>Jawab:</strong></p>
+                                <p>√50 = √(25 × 2) = √25 × √2 = 5√2</p>
+
+                                <p><strong>Contoh 3: Operasi Bentuk Akar</strong></p>
+                                <p>Hitunglah: 3√2 + 5√2 - 2√2</p>
+                                <p><strong>Jawab:</strong></p>
+                                <p>(3 + 5 - 2)√2 = 6√2</p>
+                            </div>
+
+                            <!-- KUIS PER BAB -->
+                            <div class="bab-quiz-section">
+                                <div class="quiz-status" id="quiz-status-matematika-9-1">
+                                    <i class="fas fa-trophy"></i>
+                                    <span>Nilai Kuis: <strong id="quiz-score-matematika-9-1">-</strong></span>
+                                </div>
+                                <div class="quiz-actions">
+                                    <button class="btn-quiz-start" onclick="startBabQuiz('matematika', 9, 1)">
+                                        <i class="fas fa-play-circle"></i> Kerjakan Kuis Bab 1
+                                    </button>
+                                    <button class="btn-quiz-detail" onclick="showQuizDetails('matematika', 9, 1)">
+                                        <i class="fas fa-info-circle"></i> Detail Kuis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-primary" onclick="markAsComplete('matematika', '9', '1')">
+                            <i class="fas fa-check"></i> Tandai Selesai
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bab 2 Kelas 9 -->
+                <div class="bab-card">
+                    <div class="bab-header" onclick="toggleBab(this)">
+                        <div class="bab-title">
+                            <span class="bab-number">02</span>
+                            <div>
+                                <h3>Persamaan Kuadrat</h3>
+                                <p>Menyelesaikan persamaan kuadrat dengan berbagai metode</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="bab-content">
+                        <div class="materi-text">
+                            <h4>Bentuk Umum Persamaan Kuadrat</h4>
+                            <p>ax² + bx + c = 0, dimana a ≠ 0</p>
+                            <p>a = koefisien x²</p>
+                            <p>b = koefisien x</p>
+                            <p>c = konstanta</p>
+
+                            <h4>Metode Penyelesaian</h4>
+                            <p><strong>1. Pemfaktoran:</strong></p>
+                            <p>Contoh: x² - 5x + 6 = 0</p>
+                            <p>(x - 2)(x - 3) = 0</p>
+                            <p>x = 2 atau x = 3</p>
+
+                            <p><strong>2. Melengkapkan Kuadrat Sempurna:</strong></p>
+                            <p>Mengubah persamaan ke bentuk (x + p)² = q</p>
+
+                            <p><strong>3. Rumus ABC (Rumus Kuadrat):</strong></p>
+                            <p>x = (-b ± √(b² - 4ac)) / 2a</p>
+
+                            <h4>Diskriminan (D)</h4>
+                            <p>D = b² - 4ac</p>
+                            <ul>
+                                <li>Jika D > 0: ada 2 akar real berbeda</li>
+                                <li>Jika D = 0: ada 2 akar real sama (kembar)</li>
+                                <li>Jika D < 0: tidak ada akar real</li>
+                            </ul>
+
+                            <div class="example-box">
+                                <p><strong>Contoh Soal:</strong></p>
+                                <p>Selesaikan: x² + 5x + 6 = 0 menggunakan rumus ABC</p>
+                                <p><strong>Jawab:</strong></p>
+                                <p>a = 1, b = 5, c = 6</p>
+                                <p>D = b² - 4ac = 5² - 4(1)(6) = 25 - 24 = 1</p>
+                                <p>x = (-5 ± √1) / 2(1)</p>
+                                <p>x₁ = (-5 + 1) / 2 = -2</p>
+                                <p>x₂ = (-5 - 1) / 2 = -3</p>
+                                <p>Jadi, x = -2 atau x = -3</p>
+                            </div>
+
+                            <!-- KUIS PER BAB -->
+                            <div class="bab-quiz-section">
+                                <div class="quiz-status" id="quiz-status-matematika-9-2">
+                                    <i class="fas fa-trophy"></i>
+                                    <span>Nilai Kuis: <strong id="quiz-score-matematika-9-2">-</strong></span>
+                                </div>
+                                <div class="quiz-actions">
+                                    <button class="btn-quiz-start" onclick="startBabQuiz('matematika', 9, 2)">
+                                        <i class="fas fa-play-circle"></i> Kerjakan Kuis Bab 2
+                                    </button>
+                                    <button class="btn-quiz-detail" onclick="showQuizDetails('matematika', 9, 2)">
+                                        <i class="fas fa-info-circle"></i> Detail Kuis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-primary" onclick="markAsComplete('matematika', '9', '2')">
+                            <i class="fas fa-check"></i> Tandai Selesai
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bab 3 Kelas 9 -->
+                <div class="bab-card">
+                    <div class="bab-header" onclick="toggleBab(this)">
+                        <div class="bab-title">
+                            <span class="bab-number">03</span>
+                            <div>
+                                <h3>Fungsi Kuadrat</h3>
+                                <p>Grafik dan karakteristik fungsi kuadrat</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="bab-content">
+                        <div class="materi-text">
+                            <h4>Bentuk Umum Fungsi Kuadrat</h4>
+                            <p>f(x) = ax² + bx + c, dimana a ≠ 0</p>
+
+                            <h4>Grafik Fungsi Kuadrat (Parabola)</h4>
+                            <p><strong>Bentuk grafik:</strong></p>
+                            <ul>
+                                <li>Jika a > 0: parabola terbuka ke atas (∪)</li>
+                                <li>Jika a < 0: parabola terbuka ke bawah (∩)</li>
+                            </ul>
+
+                            <h4>Titik Puncak (Vertex)</h4>
+                            <p>Koordinat titik puncak:</p>
+                            <p>x = -b/2a</p>
+                            <p>y = f(-b/2a) = -D/4a</p>
+                            <p>Titik puncak: (-b/2a, -D/4a)</p>
+
+                            <h4>Sumbu Simetri</h4>
+                            <p>Garis x = -b/2a</p>
+
+                            <h4>Nilai Ekstrim</h4>
+                            <ul>
+                                <li>Jika a > 0: nilai minimum = -D/4a</li>
+                                <li>Jika a < 0: nilai maksimum = -D/4a</li>
+                            </ul>
+
+                            <div class="example-box">
+                                <p><strong>Contoh Soal:</strong></p>
+                                <p>Tentukan titik puncak dari f(x) = x² - 4x + 3</p>
+                                <p><strong>Jawab:</strong></p>
+                                <p>a = 1, b = -4, c = 3</p>
+                                <p>x = -b/2a = -(-4)/2(1) = 2</p>
+                                <p>y = f(2) = 2² - 4(2) + 3 = 4 - 8 + 3 = -1</p>
+                                <p>Titik puncak: (2, -1)</p>
+                                <p>Karena a > 0, parabola terbuka ke atas dengan nilai minimum = -1</p>
+                            </div>
+
+                            <!-- KUIS PER BAB -->
+                            <div class="bab-quiz-section">
+                                <div class="quiz-status" id="quiz-status-matematika-9-3">
+                                    <i class="fas fa-trophy"></i>
+                                    <span>Nilai Kuis: <strong id="quiz-score-matematika-9-3">-</strong></span>
+                                </div>
+                                <div class="quiz-actions">
+                                    <button class="btn-quiz-start" onclick="startBabQuiz('matematika', 9, 3)">
+                                        <i class="fas fa-play-circle"></i> Kerjakan Kuis Bab 3
+                                    </button>
+                                    <button class="btn-quiz-detail" onclick="showQuizDetails('matematika', 9, 3)">
+                                        <i class="fas fa-info-circle"></i> Detail Kuis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-primary" onclick="markAsComplete('matematika', '9', '3')">
+                            <i class="fas fa-check"></i> Tandai Selesai
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Latihan Soal Section -->
+        <section id="latihan-content" class="latihan-content">
+            <div class="latihan-header">
+                <h2><i class="fas fa-pencil-alt"></i> Latihan Soal</h2>
+                <p>Asah kemampuanmu dengan latihan soal tambahan</p>
+            </div>
+
+            <div class="coming-soon-card">
+                <i class="fas fa-tools"></i>
+                <h3>Segera Hadir!</h3>
+                <p>Fitur latihan soal sedang dalam pengembangan</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Quiz Modal -->
+    <div id="quiz-modal" class="modal">
+        <div class="modal-content quiz-modal-content">
+            <div class="quiz-modal-header">
+                <h3 id="quiz-title">Kuis Matematika</h3>
+                <div class="quiz-timer">
+                    <i class="fas fa-clock"></i>
+                    <span id="quiz-timer">00:00</span>
+                </div>
+                <button class="modal-close" onclick="closeQuizModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="quiz-modal-body" id="quiz-container">
+                <!-- Quiz content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Detail Modal -->
+    <div id="quiz-detail-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="quiz-detail-title">Detail Kuis</h2>
+                <button class="modal-close" onclick="closeQuizDetail()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="quiz-detail-content">
+                    <!-- Detail kuis akan dimuat di sini -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Edu<span class="logo-highlight">Nusantara</span></span>
+                </div>
+                <p>Platform pembelajaran SMP terdepan dengan teknologi terkini.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navigasi</h4>
+                <ul>
+                    <li><a href="index.html">Dashboard</a></li>
+                    <li><a href="matematika.html">Matematika</a></li>
+                    <li><a href="ppkn.html">PPKn</a></li>
+                    <li><a href="profile.html">Profil</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Kontak</h4>
+                <p><i class="fas fa-envelope"></i> support@edunusantara.sch.id</p>
+                <p><i class="fas fa-phone"></i> (021) 1234-5678</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 EduNusantara. Hak cipta dilindungi undang-undang.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="matematika-quiz.js"></script>
+    <script>
+        // Current selected class
+        let currentClass = 7;
+        let currentTab = 'materi';
+
+        // Switch Class Function
+        function switchClass(classNum) {
+            currentClass = classNum;
+            
+            // Update active tab
+            document.querySelectorAll('.class-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelector(`.class-tab[data-class="${classNum}"]`).classList.add('active');
+            
+            // Show corresponding content
+            document.querySelectorAll('.materi-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            const materiContent = document.getElementById(`materi-kelas-${classNum}`);
+            if (materiContent && currentTab === 'materi') {
+                materiContent.classList.add('active');
+            }
+            
+            // Update quiz scores display
+            updateQuizScoresDisplay();
+        }
+
+        // Switch Tab Function
+        function switchTab(tab) {
+            currentTab = tab;
+            
+            // Update active tab button
+            document.querySelectorAll('.content-tab').forEach(t => {
+                t.classList.remove('active');
+            });
+            document.querySelector(`.content-tab[data-tab="${tab}"]`).classList.add('active');
+            
+            // Hide all content sections
+            document.querySelectorAll('.materi-content, .latihan-content').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected content
+            if (tab === 'materi') {
+                document.getElementById(`materi-kelas-${currentClass}`).classList.add('active');
+            } else if (tab === 'latihan') {
+                document.getElementById('latihan-content').classList.add('active');
+            }
+        }
+
+        // Toggle Bab Accordion
+    // Mark as Complete
+        function markAsComplete(subject, kelas, bab) {
+            alert(`Materi ${subject} Kelas ${kelas} Bab ${bab} ditandai selesai!`);
+            // Here you can add logic to save progress to localStorage or backend
+        }
+
+        // Start Kuis per Bab
+        function startBabQuiz(subject, kelas, bab) {
+            console.log(`Mulai kuis ${subject} kelas ${kelas} bab ${bab}`);
+            
+            // Load quiz questions for this specific bab
+            loadBabQuiz(subject, kelas, bab);
+            
+            // Show quiz modal
+            document.getElementById('quiz-modal').classList.add('show');
+        }
+
+        // Show Quiz Details
+        function showQuizDetails(subject, kelas, bab) {
+            const modal = document.getElementById('quiz-detail-modal');
+            const content = document.getElementById('quiz-detail-content');
+            const title = document.getElementById('quiz-detail-title');
+            
+            const babTitles = {
+                'matematika': {
+                    7: ['Bilangan Bulat', 'Pecahan', 'Himpunan'],
+                    8: ['Persamaan Linear Dua Variabel', 'Teorema Pythagoras', 'Lingkaran'],
+                    9: ['Perpangkatan dan Bentuk Akar', 'Persamaan Kuadrat', 'Fungsi Kuadrat']
+                }
+            };
+            
+            const babTitle = babTitles[subject]?.[kelas]?.[bab-1] || `Bab ${bab}`;
+            
+            title.textContent = `Detail Kuis ${subject.toUpperCase()} Kelas ${kelas} - ${babTitle}`;
+            
+            const quizData = appData.quizBabScores?.[subject]?.[`kelas${kelas}`]?.[`bab${bab}`] || {};
+            
+            content.innerHTML = `
+                <div class="quiz-detail-content">
+                    <div class="quiz-info-card">
+                        <div class="quiz-info-item">
+                            <i class="fas fa-question-circle"></i>
+                            <div>
+                                <h4>Jumlah Soal</h4>
+                                <p>5 soal pilihan ganda</p>
+                            </div>
+                        </div>
+                        <div class="quiz-info-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Waktu Pengerjaan</h4>
+                                <p>10 menit</p>
+                            </div>
+                        </div>
+                        <div class="quiz-info-item">
+                            <i class="fas fa-trophy"></i>
+                            <div>
+                                <h4>Passing Grade</h4>
+                                <p>60/100</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-result-history">
+                        <h3>Hasil Terakhir</h3>
+                        ${quizData.score ? `
+                            <div class="result-card ${quizData.score >= 60 ? 'passed' : 'failed'}">
+                                <div class="result-header">
+                                    <span class="result-date">${quizData.date || 'Tidak ada data'}</span>
+                                    <span class="result-score">${quizData.score}/100</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: ${quizData.score}%"></div>
+                                </div>
+                                <div class="result-status">
+                                    <i class="fas fa-${quizData.score >= 60 ? 'check-circle' : 'times-circle'}"></i>
+                                    <span>${quizData.score >= 60 ? 'LULUS' : 'TIDAK LULUS'}</span>
+                                </div>
+                            </div>
+                        ` : `
+                            <div class="no-result">
+                                <i class="fas fa-hourglass-half"></i>
+                                <p>Belum ada hasil kuis</p>
+                            </div>
+                        `}
+                    </div>
+                    
+                    <div class="quiz-topics">
+                        <h3>Topik yang Diujikan</h3>
+                        <ul>
+                            ${getQuizTopics(subject, kelas, bab).map(topic => `<li>${topic}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div class="quiz-actions">
+                        <button class="btn-primary" onclick="startBabQuiz('${subject}', ${kelas}, ${bab})">
+                            <i class="fas fa-play"></i> Mulai Kuis
+                        </button>
+                        <button class="btn-outline" onclick="closeQuizDetail()">
+                            <i class="fas fa-times"></i> Tutup
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.add('show');
+        }
+
+        function getQuizTopics(subject, kelas, bab) {
+            // Define topics for each bab
+            const topics = {
+                'matematika': {
+                    7: {
+                        1: ['Operasi bilangan bulat', 'Sifat-sifat bilangan bulat', 'Penerapan dalam soal cerita'],
+                        2: ['Jenis-jenis pecahan', 'Operasi pecahan biasa', 'Operasi pecahan campuran', 'Konversi ke desimal'],
+                        3: ['Pengertian himpunan', 'Diagram Venn', 'Operasi himpunan', 'Soal cerita himpunan']
+                    },
+                    8: {
+                        1: ['Pengertian SPLDV', 'Metode substitusi', 'Metode eliminasi', 'Penerapan SPLDV'],
+                        2: ['Teorema Pythagoras', 'Triple Pythagoras', 'Penerapan dalam segitiga'],
+                        3: ['Unsur-unsur lingkaran', 'Keliling lingkaran', 'Luas lingkaran', 'Sudut pusat dan keliling']
+                    },
+                    9: {
+                        1: ['Sifat bilangan berpangkat', 'Operasi bentuk akar', 'Penyederhanaan bentuk akar'],
+                        2: ['Bentuk umum persamaan kuadrat', 'Metode pemfaktoran', 'Rumus ABC', 'Diskriminan'],
+                        3: ['Grafik fungsi kuadrat', 'Titik puncak', 'Sumbu simetri', 'Nilai ekstrim']
+                    }
+                }
+            };
+            
+            return topics[subject]?.[kelas]?.[bab] || ['Konsep dasar bab ini'];
+        }
+
+        function closeQuizDetail() {
+            document.getElementById('quiz-detail-modal').classList.remove('show');
+        }
+
+        function updateQuizScoresDisplay() {
+            // Update semua tampilan skor kuis per bab
+            for (let bab = 1; bab <= 3; bab++) {
+                const scoreElement = document.getElementById(`quiz-score-matematika-${currentClass}-${bab}`);
+                const quizData = appData.quizBabScores?.matematika?.[`kelas${currentClass}`]?.[`bab${bab}`];
+                
+                if (scoreElement && quizData && quizData.score !== undefined) {
+                    scoreElement.textContent = `${quizData.score}/100`;
+                    scoreElement.style.color = quizData.score >= 60 ? 'var(--success)' : 'var(--danger)';
+                    
+                    // Update status container
+                    const statusElement = document.getElementById(`quiz-status-matematika-${currentClass}-${bab}`);
+                    if (statusElement) {
+                        if (quizData.score >= 60) {
+                            statusElement.classList.add('passed');
+                        } else {
+                            statusElement.classList.add('failed');
+                        }
+                    }
+                } else if (scoreElement) {
+                    scoreElement.textContent = '-';
+                    scoreElement.style.color = 'var(--text-tertiary)';
+                }
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Setup theme
+            const savedTheme = localStorage.getItem('edunusantara_theme') || 'dark';
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-mode');
+            }
+            
+            const themeToggle = document.getElementById('theme-toggle');
+            if (themeToggle) {
+                const icon = themeToggle.querySelector('i');
+                icon.className = savedTheme === 'light' ? 'fas fa-sun' : 'fas fa-moon';
+                
+                themeToggle.addEventListener('click', function() {
+                    const isLightMode = document.body.classList.toggle('light-mode');
+                    const icon = this.querySelector('i');
+                    
+                    if (isLightMode) {
+                        icon.className = 'fas fa-sun';
+                        localStorage.setItem('edunusantara_theme', 'light');
+                    } else {
+                        icon.className = 'fas fa-moon';
+                        localStorage.setItem('edunusantara_theme', 'dark');
+                    }
+                });
+            }
+
+            // Mobile menu
+            const hamburger = document.getElementById('hamburger');
+            if (hamburger) {
+                hamburger.addEventListener('click', function() {
+                    alert('Mobile menu - Coming soon!');
+                });
+            }
+
+            // Initialize first class
+            switchClass(7);
+            updateQuizScoresDisplay();
+        });
+    </script>
+</body>
+</html>

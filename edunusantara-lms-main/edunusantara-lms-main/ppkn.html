@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPKn - EduNusantara SMP</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-area">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-brand">Edu<span class="logo-highlight">Nusantara</span></span>
+                        <span class="logo-tagline">Platform SMP</span>
+                    </div>
+                </a>
+            </div>
+
+            <ul class="nav-main-menu">
+                <li><a href="index.html" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a></li>
+                <li><a href="matematika.html" class="nav-link">
+                    <i class="fas fa-calculator"></i>
+                    <span>Matematika</span>
+                </a></li>
+                <li><a href="ppkn.html" class="nav-link active">
+                    <i class="fas fa-landmark"></i>
+                    <span>PPKn</span>
+                </a></li>
+                <li><a href="fungames.html" class="nav-link">
+                    <i class="fas fa-gamepad"></i>
+                    <span>Fun Games</span>
+                </a></li>
+                <li><a href="profile.html" class="nav-link">
+                    <i class="fas fa-user"></i>
+                    <span>Profil</span>
+                </a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="btn-notification" id="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge" id="notification-count">0</span>
+                </button>
+                
+                <button class="btn-theme-toggle" id="theme-toggle" title="Toggle Light/Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                
+                <div class="user-menu-mini">
+                    <div class="user-avatar-mini">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </div>
+
+            <button class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Subject Hero -->
+        <section class="subject-hero">
+            <div class="subject-hero-content">
+                <div class="subject-icon-large ppkn-gradient">
+                    <i class="fas fa-landmark"></i>
+                </div>
+                <div class="subject-info">
+                    <h1 class="subject-title">PPKn SMP</h1>
+                    <p class="subject-description">Pendidikan Pancasila dan Kewarganegaraan untuk membangun karakter bangsa</p>
+                    <div class="subject-meta">
+                        <span><i class="fas fa-book"></i> 12 Bab</span>
+                        <span><i class="fas fa-clock"></i> ~25 Jam</span>
+                        <span><i class="fas fa-star"></i> Rating 4.7</span>
+                    </div>
+                </div>
+            </div>
+            <div class="subject-progress-card">
+                <h3>Progress Kamu</h3>
+                <div class="circular-progress">
+                    <svg width="120" height="120">
+                        <circle cx="60" cy="60" r="54" stroke="var(--bg-tertiary)" stroke-width="8" fill="none"/>
+                        <circle id="ppkn-progress-circle" cx="60" cy="60" r="54" stroke="var(--ppkn)" stroke-width="8" fill="none" 
+                                stroke-dasharray="339.292" stroke-dashoffset="339.292" transform="rotate(-90 60 60)"/>
+                    </svg>
+                    <div class="progress-text">
+                        <span class="progress-value" id="ppkn-overall-progress">0%</span>
+                    </div>
+                </div>
+                <p class="progress-label">Dari total materi</p>
+            </div>
+        </section>
+
+        <!-- Class Selector -->
+        <section class="class-selector-horizontal">
+            <h2>
+                <i class="fas fa-layer-group"></i>
+                Pilih Kelas
+            </h2>
+            <div class="class-tabs">
+                <button class="class-tab active" data-class="7" onclick="switchClass(7)">
+                    <span class="class-number">7</span>
+                    <span class="class-label">Kelas 7</span>
+                </button>
+                <button class="class-tab" data-class="8" onclick="switchClass(8)">
+                    <span class="class-number">8</span>
+                    <span class="class-label">Kelas 8</span>
+                </button>
+                <button class="class-tab" data-class="9" onclick="switchClass(9)">
+                    <span class="class-number">9</span>
+                    <span class="class-label">Kelas 9</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Content Tabs - HANYA 2 TAB -->
+        <section class="content-tabs-section">
+            <div class="content-tabs">
+                <button class="content-tab active" data-tab="materi" onclick="switchTab('materi')">
+                    <i class="fas fa-book-open"></i>
+                    <span>Materi</span>
+                </button>
+                <button class="content-tab" data-tab="latihan" onclick="switchTab('latihan')">
+                    <i class="fas fa-pencil-alt"></i>
+                    <span>Latihan Soal</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Materi Content (Kelas 7) -->
+        <section id="materi-kelas-7" class="materi-content active">
+            <div class="materi-header">
+                <h2><i class="fas fa-book"></i> Materi PPKn Kelas 7</h2>
+                <p>Memahami nilai-nilai Pancasila dan norma dalam kehidupan</p>
+            </div>
+
+            <div class="bab-list">
+                <!-- Bab 1 -->
+                <div class="bab-card">
+                    <div class="bab-header" onclick="toggleBab(this)">
+                        <div class="bab-title">
+                            <span class="bab-number">01</span>
+                            <div>
+                                <h3>Norma dan Keadilan</h3>
+                                <p>Memahami pentingnya norma dalam kehidupan bermasyarakat</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="bab-content">
+                        <div class="materi-text">
+                            <h4>Pengertian Norma</h4>
+                            <p>Norma adalah aturan atau ketentuan yang menjadi pedoman bagi seseorang dalam bertingkah laku di masyarakat. Norma berfungsi untuk mengatur kehidupan manusia agar tercipta ketertiban, keamanan, dan keadilan.</p>
+                            
+                            <h4>Jenis-Jenis Norma</h4>
+                            <p><strong>1. Norma Agama</strong></p>
+                            <ul>
+                                <li>Bersumber dari Tuhan Yang Maha Esa</li>
+                                <li>Sanksi: dosa dan pahala di akhirat</li>
+                                <li>Contoh: sholat, puasa, jujur, tidak mencuri</li>
+                            </ul>
+
+                            <p><strong>2. Norma Kesusilaan</strong></p>
+                            <ul>
+                                <li>Bersumber dari hati nurani manusia</li>
+                                <li>Sanksi: rasa malu, penyesalan</li>
+                                <li>Contoh: sopan santun, menghormati orang tua, tidak bohong</li>
+                            </ul>
+
+                            <p><strong>3. Norma Kesopanan</strong></p>
+                            <ul>
+                                <li>Bersumber dari pergaulan masyarakat</li>
+                                <li>Sanksi: dikucilkan, cemoohan</li>
+                                <li>Contoh: mengucapkan salam, berpakaian rapi, tidak berkata kasar</li>
+                            </ul>
+
+                            <p><strong>4. Norma Hukum</strong></p>
+                            <ul>
+                                <li>Bersumber dari lembaga resmi negara</li>
+                                <li>Sanksi: denda, penjara, hukuman fisik</li>
+                                <li>Contoh: mematuhi rambu lalu lintas, membayar pajak, tidak korupsi</li>
+                            </ul>
+
+                            <h4>Pengertian Keadilan</h4>
+                            <p>Keadilan adalah keadaan yang seimbang dan sesuai dengan hak dan kewajiban. Dalam kehidupan berbangsa dan bernegara, keadilan menjadi prinsip penting yang harus ditegakkan.</p>
+
+                            <div class="example-box">
+                                <p><strong>Contoh Penerapan Norma dalam Kehidupan:</strong></p>
+                                <ul>
+                                    <li>Di sekolah: Datang tepat waktu, mengerjakan tugas, menghormati guru</li>
+                                    <li>Di rumah: Membantu orang tua, menjaga kebersihan, belajar dengan giat</li>
+                                    <li>Di masyarakat: Gotong royong, menjaga lingkungan, ikut serta dalam kegiatan RT</li>
+                                </ul>
+                            </div>
+
+                            <!-- KUIS PER BAB -->
+                            <div class="bab-quiz-section">
+                                <div class="quiz-status" id="quiz-status-ppkn-7-1">
+                                    <i class="fas fa-trophy"></i>
+                                    <span>Nilai Kuis: <strong id="quiz-score-ppkn-7-1">-</strong></span>
+                                </div>
+                                <div class="quiz-actions">
+                                    <button class="btn-quiz-start" onclick="startBabQuiz('ppkn', 7, 1)">
+                                        <i class="fas fa-play-circle"></i> Kerjakan Kuis Bab 1
+                                    </button>
+                                    <button class="btn-quiz-detail" onclick="showQuizDetails('ppkn', 7, 1)">
+                                        <i class="fas fa-info-circle"></i> Detail Kuis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-primary" onclick="markAsComplete('ppkn', '7', '1')">
+                            <i class="fas fa-check"></i> Tandai Selesai
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bab 2 -->
+                <div class="bab-card">
+                    <div class="bab-header" onclick="toggleBab(this)">
+                        <div class="bab-title">
+                            <span class="bab-number">02</span>
+                            <div>
+                                <h3>Proses Perumusan dan Penetapan Pancasila</h3>
+                                <p>Sejarah lahirnya Pancasila sebagai dasar negara</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="bab-content">
+                        <div class="materi-text">
+                            <h4>Sejarah Perumusan Pancasila</h4>
+                            <p>Pancasila lahir melalui proses panjang yang melibatkan para pendiri bangsa. Perumusan Pancasila dimulai dalam sidang BPUPKI (Badan Penyelidik Usaha-Usaha Persiapan Kemerdekaan Indonesia).</p>
+                            
+                            <h4>Tahapan Perumusan Pancasila</h4>
+                            <p><strong>1. Sidang BPUPKI Pertama (29 Mei - 1 Juni 1945)</strong></p>
+                            <ul>
+                                <li><strong>Mr. Moh. Yamin (29 Mei 1945)</strong> mengusulkan 5 asas:
+                                    <ol>
+                                        <li>Peri Kebangsaan</li>
+                                        <li>Peri Kemanusiaan</li>
+                                        <li>Peri Ketuhanan</li>
+                                        <li>Peri Kerakyatan</li>
+                                        <li>Kesejahteraan Rakyat</li>
+                                    </ol>
+                                </li>
+                                <li><strong>Ir. Soekarno (1 Juni 1945)</strong> mengusulkan Pancasila:
+                                    <ol>
+                                        <li>Kebangsaan Indonesia</li>
+                                        <li>Internasionalisme atau Perikemanusiaan</li>
+                                        <li>Mufakat atau Demokrasi</li>
+                                        <li>Kesejahteraan Sosial</li>
+                                        <li>Ketuhanan Yang Maha Esa</li>
+                                    </ol>
+                                </li>
+                            </ul>
+
+                            <p><strong>2. Piagam Jakarta (22 Juni 1945)</strong></p>
+                            <p>Dibentuk Panitia Sembilan yang menghasilkan Piagam Jakarta sebagai rancangan Pembukaan UUD 1945.</p>
+
+                            <p><strong>3. Sidang PPKI (18 Agustus 1945)</strong></p>
+                            <p>Piagam Jakarta disahkan menjadi Pembukaan UUD 1945 dengan sedikit perubahan pada sila pertama.</p>
+
+                            <h4>Makna Hari Lahir Pancasila</h4>
+                            <p>Tanggal <strong>1 Juni</strong> diperingati sebagai Hari Lahir Pancasila karena pada tanggal tersebut Ir. Soekarno pertama kali mengemukakan konsep Pancasila dalam sidang BPUPKI.</p>
+
+                            <div class="example-box">
+                                <p><strong>Nilai-Nilai Luhur Perumusan Pancasila:</strong></p>
+                                <ul>
+                                    <li>Musyawarah dan mufakat dalam mengambil keputusan</li>
+                                    <li>Menghargai perbedaan pendapat</li>
+                                    <li>Mengutamakan kepentingan bangsa di atas kepentingan pribadi atau golongan</li>
+                                    <li>Toleransi dan tenggang rasa antar kelompok</li>
+                                </ul>
+                            </div>
+
+                            <!-- KUIS PER BAB -->
+                            <div class="bab-quiz-section">
+                                <div class="quiz-status" id="quiz-status-ppkn-7-2">
+                                    <i class="fas fa-trophy"></i>
+                                    <span>Nilai Kuis: <strong id="quiz-score-ppkn-7-2">-</strong></span>
+                                </div>
+                                <div class="quiz-actions">
+                                    <button class="btn-quiz-start" onclick="startBabQuiz('ppkn', 7, 2)">
+                                        <i class="fas fa-play-circle"></i> Kerjakan Kuis Bab 2
+                                    </button>
+                                    <button class="btn-quiz-detail" onclick="showQuizDetails('ppkn', 7, 2)">
+                                        <i class="fas fa-info-circle"></i> Detail Kuis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-primary" onclick="markAsComplete('ppkn', '7', '2')">
+                            <i class="fas fa-check"></i> Tandai Selesai
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bab 3 -->
+                <div class="bab-card">
+                    <div class="bab-header" onclick="toggleBab(this)">
+                        <div class="bab-title">
+                            <span class="bab-number">03</span>
+                            <div>
+                                <h3>Kerjasama dalam Berbagai Bidang Kehidupan</h3>
+                                <p>Pentingnya gotong royong dan toleransi</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="bab-content">
+                        <div class="materi-text">
+                            <h4>Pengertian Kerjasama</h4>
+                            <p>Kerjasama adalah usaha bersama antara orang perorangan atau kelompok untuk mencapai tujuan bersama. Kerjasama merupakan salah satu nilai luhur bangsa Indonesia yang tercermin dalam gotong royong.</p>
+                            
+                            <h4>Bentuk-Bentuk Kerjasama</h4>
+                            <p><strong>1. Kerjasama di Lingkungan Keluarga</strong></p>
+                            <ul>
+                                <li>Saling membantu dalam pekerjaan rumah</li>
+                                <li>Menjaga kebersihan rumah bersama</li>
+                                <li>Menghormati dan menghargai anggota keluarga</li>
+                            </ul>
+
+                            <p><strong>2. Kerjasama di Lingkungan Sekolah</strong></p>
+                            <ul>
+                                <li>Kerja kelompok dalam mengerjakan tugas</li>
+                                <li>Piket kelas secara bergiliran</li>
+                                <li>Bergotong royong membersihkan lingkungan sekolah</li>
+                                <li>Saling membantu teman yang kesulitan belajar</li>
+                            </ul>
+
+                            <p><strong>3. Kerjasama di Lingkungan Masyarakat</strong></p>
+                            <ul>
+                                <li>Gotong royong membersihkan lingkungan</li>
+                                <li>Kerja bakti membangun fasilitas umum</li>
+                                <li>Siskamling (sistem keamanan lingkungan)</li>
+                                <li>Membantu tetangga yang terkena musibah</li>
+                            </ul>
+
+                            <h4>Manfaat Kerjasama</h4>
+                            <ul>
+                                <li>Pekerjaan menjadi lebih ringan dan cepat selesai</li>
+                                <li>Mempererat tali persaudaraan</li>
+                                <li>Menciptakan suasana harmonis dalam masyarakat</li>
+                                <li>Melatih sikap toleransi dan tenggang rasa</li>
+                                <li>Menumbuhkan rasa kebersamaan</li>
+                            </ul>
+
+                            <h4>Toleransi dalam Keberagaman</h4>
+                            <p>Indonesia adalah negara yang majemuk dengan berbagai suku, agama, ras, dan budaya. Toleransi sangat penting untuk menjaga persatuan dan kesatuan bangsa.</p>
+
+                            <div class="example-box">
+                                <p><strong>Contoh Sikap Toleransi:</strong></p>
+                                <ul>
+                                    <li>Menghormati teman yang berbeda agama</li>
+                                    <li>Tidak mengejek budaya atau adat daerah lain</li>
+                                    <li>Ikut menjaga keamanan saat tetangga merayakan hari raya</li>
+                                    <li>Bergaul dengan siapa saja tanpa membeda-bedakan</li>
+                                </ul>
+                            </div>
+
+                            <!-- KUIS PER BAB -->
+                            <div class="bab-quiz-section">
+                                <div class="quiz-status" id="quiz-status-ppkn-7-3">
+                                    <i class="fas fa-trophy"></i>
+                                    <span>Nilai Kuis: <strong id="quiz-score-ppkn-7-3">-</strong></span>
+                                </div>
+                                <div class="quiz-actions">
+                                    <button class="btn-quiz-start" onclick="startBabQuiz('ppkn', 7, 3)">
+                                        <i class="fas fa-play-circle"></i> Kerjakan Kuis Bab 3
+                                    </button>
+                                    <button class="btn-quiz-detail" onclick="showQuizDetails('ppkn', 7, 3)">
+                                        <i class="fas fa-info-circle"></i> Detail Kuis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-primary" onclick="markAsComplete('ppkn', '7', '3')">
+                            <i class="fas fa-check"></i> Tandai Selesai
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materi Content (Kelas 8) -->
+        <section id="materi-kelas-8" class="materi-content">
+            <div class="materi-header">
+                <h2><i class="fas fa-book"></i> Materi PPKn Kelas 8</h2>
+                <p>Memahami UUD 1945 dan sistem pemerintahan Indonesia</p>
+            </div>
+
+            <div class="bab-list">
+                <!-- Bab 1 Kelas 8 -->
+                <div class="bab-card">
+                    <div class="bab-header" onclick="toggleBab(this)">
+                        <div class="bab-title">
+                            <span class="bab-number">01</span>
+                            <div>
+                                <h3>Pancasila sebagai Dasar Negara dan Pandangan Hidup</h3>
+                                <p>Kedudukan dan fungsi Pancasila dalam kehidupan berbangsa</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="bab-content">
+                        <div class="materi-text">
+                            <h4>Pancasila sebagai Dasar Negara</h4>
+                            <p>Pancasila sebagai dasar negara artinya Pancasila menjadi fondasi atau landasan dalam penyelenggaraan negara Indonesia. Semua peraturan perundang-undangan harus bersumber dan tidak boleh bertentangan dengan Pancasila.</p>
+                            
+                            <h4>Kedudukan Pancasila</h4>
+                            <p><strong>1. Sebagai Dasar Negara (Philosophische Grondslag)</strong></p>
+                            <ul>
+                                <li>Landasan hidup bangsa dan negara</li>
+                                <li>Sumber dari segala sumber hukum</li>
+                                <li>Tercantum dalam Pembukaan UUD 1945 Alinea ke-4</li>
+                            </ul>
+
+                            <p><strong>2. Sebagai Ideologi Negara</strong></p>
+                            <ul>
+                                <li>Cita-cita yang ingin dicapai bangsa</li>
+                                <li>Pandangan hidup bangsa Indonesia</li>
+                                <li>Jiwa dan kepribadian bangsa</li>
+                            </ul>
+
+                            <p><strong>3. Sebagai Sumber dari Segala Sumber Hukum</strong></p>
+                            <ul>
+                                <li>UUD 1945 tidak boleh bertentangan dengan Pancasila</li>
+                                <li>UU, Perpu, PP tidak boleh bertentangan dengan UUD 1945</li>
+                                <li>Peraturan daerah tidak boleh bertentangan dengan peraturan di atasnya</li>
+                            </ul>
+
+                            <h4>Pancasila sebagai Pandangan Hidup</h4>
+                            <p>Pancasila sebagai pandangan hidup berarti Pancasila dijadikan pedoman dalam bersikap dan bertingkah laku dalam kehidupan sehari-hari.</p>
+
+                            <div class="example-box">
+                                <p><strong>Penerapan Nilai-Nilai Pancasila:</strong></p>
+                                <ul>
+                                    <li><strong>Sila 1:</strong> Menjalankan ibadah sesuai agama masing-masing, toleransi beragama</li>
+                                    <li><strong>Sila 2:</strong> Menghormati hak orang lain, menolong yang kesusahan</li>
+                                    <li><strong>Sila 3:</strong> Cinta tanah air, bangga menjadi bangsa Indonesia</li>
+                                    <li><strong>Sila 4:</strong> Mengambil keputusan dengan musyawarah, menghargai pendapat orang lain</li>
+                                    <li><strong>Sila 5:</strong> Berbagi dengan sesama, tidak hidup boros</li>
+                                </ul>
+                            </div>
+
+                            <!-- KUIS PER BAB -->
+                            <div class="bab-quiz-section">
+                                <div class="quiz-status" id="quiz-status-ppkn-8-1">
+                                    <i class="fas fa-trophy"></i>
+                                    <span>Nilai Kuis: <strong id="quiz-score-ppkn-8-1">-</strong></span>
+                                </div>
+                                <div class="quiz-actions">
+                                    <button class="btn-quiz-start" onclick="startBabQuiz('ppkn', 8, 1)">
+                                        <i class="fas fa-play-circle"></i> Kerjakan Kuis Bab 1
+                                    </button>
+                                    <button class="btn-quiz-detail" onclick="showQuizDetails('ppkn', 8, 1)">
+                                        <i class="fas fa-info-circle"></i> Detail Kuis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-primary" onclick="markAsComplete('ppkn', '8', '1')">
+                            <i class="fas fa-check"></i> Tandai Selesai
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bab 2 Kelas 8 -->
+                <div class="bab-card">
+                    <div class="bab-header" onclick="toggleBab(this)">
+                        <div class="bab-title">
+                            <span class="bab-number">02</span>
+                            <div>
+                                <h3>UUD Negara Republik Indonesia Tahun 1945</h3>
+                                <p>Kedudukan, fungsi, dan perubahan UUD 1945</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="bab-content">
+                        <div class="materi-text">
+                            <h4>Pengertian UUD 1945</h4>
+                            <p>UUD 1945 adalah konstitusi atau hukum dasar tertulis Negara Republik Indonesia. UUD 1945 berisi aturan-aturan pokok penyelenggaraan negara dan menjadi landasan dalam pembuatan peraturan perundang-undangan.</p>
+                            
+                            <h4>Sistematika UUD 1945</h4>
+                            <p>UUD 1945 terdiri dari:</p>
+                            <ol>
+                                <li><strong>Pembukaan</strong> - 4 alinea yang berisi dasar negara Pancasila</li>
+                                <li><strong>Pasal-Pasal</strong> - 21 Bab, 73 Pasal, 3 Pasal Aturan Peralihan, 2 Pasal Aturan Tambahan</li>
+                            </ol>
+
+                            <h4>Kedudukan Pembukaan UUD 1945</h4>
+                            <ul>
+                                <li>Bagian yang tidak dapat diubah</li>
+                                <li>Memuat cita-cita dan tujuan negara</li>
+                                <li>Memuat Pancasila sebagai dasar negara (Alinea 4)</li>
+                                <li>Merupakan pokok kaidah negara yang fundamental</li>
+                            </ul>
+
+                            <h4>Perubahan (Amandemen) UUD 1945</h4>
+                            <p>UUD 1945 telah mengalami 4 kali perubahan:</p>
+                            <ul>
+                                <li><strong>Amandemen I</strong> - 19 Oktober 1999 (9 pasal)</li>
+                                <li><strong>Amandemen II</strong> - 18 Agustus 2000 (25 pasal)</li>
+                                <li><strong>Amandemen III</strong> - 9 November 2001 (23 pasal)</li>
+                                <li><strong>Amandemen IV</strong> - 10 Agustus 2002 (16 pasal)</li>
+                            </ul>
+
+                            <h4>Tujuan Perubahan UUD 1945</h4>
+                            <ul>
+                                <li>Menyempurnakan aturan dasar negara</li>
+                                <li>Memperkuat sistem checks and balances</li>
+                                <li>Memperjelas kedudukan lembaga negara</li>
+                                <li>Lebih menjamin hak asasi manusia</li>
+                            </ul>
+
+                            <div class="example-box">
+                                <p><strong>Pokok Pikiran Pembukaan UUD 1945:</strong></p>
+                                <ol>
+                                    <li>Negara melindungi segenap bangsa dan tumpah darah Indonesia</li>
+                                    <li>Negara hendak mewujudkan kesejahteraan umum dan mencerdaskan kehidupan bangsa</li>
+                                    <li>Negara yang berkedaulatan rakyat berdasarkan kerakyatan dan permusyawaratan</li>
+                                    <li>Negara berdasarkan Ketuhanan Yang Maha Esa menurut dasar kemanusiaan yang adil dan beradab</li>
+                                </ol>
+                            </div>
+
+                            <!-- KUIS PER BAB -->
+                            <div class="bab-quiz-section">
+                                <div class="quiz-status" id="quiz-status-ppkn-8-2">
+                                    <i class="fas fa-trophy"></i>
+                                    <span>Nilai Kuis: <strong id="quiz-score-ppkn-8-2">-</strong></span>
+                                </div>
+                                <div class="quiz-actions">
+                                    <button class="btn-quiz-start" onclick="startBabQuiz('ppkn', 8, 2)">
+                                        <i class="fas fa-play-circle"></i> Kerjakan Kuis Bab 2
+                                    </button>
+                                    <button class="btn-quiz-detail" onclick="showQuizDetails('ppkn', 8, 2)">
+                                        <i class="fas fa-info-circle"></i> Detail Kuis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-primary" onclick="markAsComplete('ppkn', '8', '2')">
+                            <i class="fas fa-check"></i> Tandai Selesai
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bab 3 Kelas 8 -->
+                <div class="bab-card">
+                    <div class="bab-header" onclick="toggleBab(this)">
+                        <div class="bab-title">
+                            <span class="bab-number">03</span>
+                            <div>
+                                <h3>Kedaulatan Rakyat dalam Sistem Pemerintahan Indonesia</h3>
+                                <p>Demokrasi dan sistem pemerintahan presidensial</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="bab-content">
+                        <div class="materi-text">
+                            <h4>Pengertian Kedaulatan Rakyat</h4>
+                            <p>Kedaulatan rakyat adalah kekuasaan tertinggi dalam negara berada di tangan rakyat. Hal ini berarti rakyat yang berhak menentukan jalannya pemerintahan dan kehidupan berbangsa dan bernegara.</p>
+                            
+                            <h4>Prinsip Kedaulatan Rakyat di Indonesia</h4>
+                            <ul>
+                                <li>Dari rakyat, oleh rakyat, dan untuk rakyat</li>
+                                <li>Rakyat memilih wakil-wakilnya melalui pemilu</li>
+                                <li>Pemerintah bertanggung jawab kepada rakyat</li>
+                                <li>Keputusan diambil dengan musyawarah mufakat</li>
+                            </ul>
+
+                            <h4>Sistem Pemerintahan Indonesia</h4>
+                            <p>Indonesia menganut <strong>sistem pemerintahan presidensial</strong> dengan ciri-ciri:</p>
+                            <ul>
+                                <li>Presiden sebagai kepala negara dan kepala pemerintahan</li>
+                                <li>Presiden dipilih langsung oleh rakyat</li>
+                                <li>Presiden tidak bertanggung jawab kepada DPR</li>
+                                <li>Menteri diangkat dan diberhentikan oleh presiden</li>
+                                <li>Masa jabatan presiden 5 tahun (maksimal 2 periode)</li>
+                            </ul>
+
+                            <h4>Lembaga-Lembaga Negara</h4>
+                            <p><strong>1. Lembaga Eksekutif:</strong> Presiden dan Wakil Presiden</p>
+                            <p><strong>2. Lembaga Legislatif:</strong></p>
+                            <ul>
+                                <li>DPR (Dewan Perwakilan Rakyat)</li>
+                                <li>DPD (Dewan Perwakilan Daerah)</li>
+                                <li>MPR (Majelis Permusyawaratan Rakyat)</li>
+                            </ul>
+                            <p><strong>3. Lembaga Yudikatif:</strong></p>
+                            <ul>
+                                <li>Mahkamah Agung</li>
+                                <li>Mahkamah Konstitusi</li>
+                                <li>Komisi Yudisial</li>
+                            </ul>
+
+                            <h4>Pemilihan Umum (Pemilu)</h4>
+                            <p>Pemilu adalah sarana pelaksanaan kedaulatan rakyat. Di Indonesia, pemilu dilaksanakan untuk memilih:</p>
+                            <ul>
+                                <li>Presiden dan Wakil Presiden (setiap 5 tahun)</li>
+                                <li>Anggota DPR, DPD, DPRD Provinsi, DPRD Kabupaten/Kota</li>
+                                <li>Kepala Daerah (Gubernur, Bupati, Walikota)</li>
+                            </ul>
+
+                            <div class="example-box">
+                                <p><strong>Asas-Asas Pemilu di Indonesia:</strong></p>
+                                <ul>
+                                    <li><strong>Langsung:</strong> Rakyat memberikan suaranya secara langsung</li>
+                                    <li><strong>Umum:</strong> Semua warga negara yang memenuhi syarat dapat ikut</li>
+                                    <li><strong>Bebas:</strong> Tidak ada paksaan dalam memilih</li>
+                                    <li><strong>Rahasia:</strong> Pilihan pemilih bersifat rahasia</li>
+                                    <li><strong>Jujur:</strong> Dilaksanakan sesuai aturan yang berlaku</li>
+                                    <li><strong>Adil:</strong> Setiap pemilih dan peserta pemilu mendapat perlakuan yang sama</li>
+                                </ul>
+                            </div>
+
+                            <!-- KUIS PER BAB -->
+                            <div class="bab-quiz-section">
+                                <div class="quiz-status" id="quiz-status-ppkn-8-3">
+                                    <i class="fas fa-trophy"></i>
+                                    <span>Nilai Kuis: <strong id="quiz-score-ppkn-8-3">-</strong></span>
+                                </div>
+                                <div class="quiz-actions">
+                                    <button class="btn-quiz-start" onclick="startBabQuiz('ppkn', 8, 3)">
+                                        <i class="fas fa-play-circle"></i> Kerjakan Kuis Bab 3
+                                    </button>
+                                    <button class="btn-quiz-detail" onclick="showQuizDetails('ppkn', 8, 3)">
+                                        <i class="fas fa-info-circle"></i> Detail Kuis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-primary" onclick="markAsComplete('ppkn', '8', '3')">
+                            <i class="fas fa-check"></i> Tandai Selesai
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materi Content (Kelas 9) -->
+        <section id="materi-kelas-9" class="materi-content">
+            <div class="materi-header">
+                <h2><i class="fas fa-book"></i> Materi PPKn Kelas 9</h2>
+                <p>Harmoni keberagaman dan globalisasi</p>
+            </div>
+
+            <div class="bab-list">
+                <!-- Bab 1 Kelas 9 -->
+                <div class="bab-card">
+                    <div class="bab-header" onclick="toggleBab(this)">
+                        <div class="bab-title">
+                            <span class="bab-number">01</span>
+                            <div>
+                                <h3>Dinamika Perwujudan Pancasila sebagai Dasar Negara</h3>
+                                <p>Sejarah dan tantangan Pancasila dari masa ke masa</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="bab-content">
+                        <div class="materi-text">
+                            <h4>Periodisasi Pancasila</h4>
+                            <p>Pancasila telah mengalami berbagai dinamika dalam perjalanan sejarah Indonesia:</p>
+                            
+                            <p><strong>1. Periode 1945-1950 (Orde Lama Awal)</strong></p>
+                            <ul>
+                                <li>Pancasila mulai diterapkan sebagai dasar negara</li>
+                                <li>Masih terjadi konflik dan perbedaan penafsiran</li>
+                                <li>Beberapa daerah ingin membentuk negara sendiri</li>
+                            </ul>
+
+                            <p><strong>2. Periode 1950-1959 (Demokrasi Liberal)</strong></p>
+                            <ul>
+                                <li>Indonesia menganut sistem parlementer</li>
+                                <li>Sering terjadi pergantian kabinet</li>
+                                <li>Ketidakstabilan politik dan pemerintahan</li>
+                            </ul>
+
+                            <p><strong>3. Periode 1959-1966 (Demokrasi Terpimpin)</strong></p>
+                            <ul>
+                                <li>Presiden Soekarno mengeluarkan Dekrit Presiden 5 Juli 1959</li>
+                                <li>Kembali ke UUD 1945</li>
+                                <li>Kekuasaan terpusat pada presiden</li>
+                            </ul>
+
+                            <p><strong>4. Periode 1966-1998 (Orde Baru)</strong></p>
+                            <ul>
+                                <li>Pemerintahan Presiden Soeharto</li>
+                                <li>Pancasila dijadikan asas tunggal</li>
+                                <li>P4 (Pedoman Penghayatan dan Pengamalan Pancasila)</li>
+                                <li>Stabilitas politik namun kurang demokratis</li>
+                            </ul>
+
+                            <p><strong>5. Periode 1998-Sekarang (Reformasi)</strong></p>
+                            <ul>
+                                <li>Reformasi politik dan demokrasi</li>
+                                <li>Amandemen UUD 1945</li>
+                                <li>Kebebasan berpendapat dan berorganisasi</li>
+                                <li>Pemilu langsung untuk presiden dan kepala daerah</li>
+                            </ul>
+
+                            <h4>Tantangan Pancasila di Era Modern</h4>
+                            <ul>
+                                <li>Radikalisme dan intoleransi</li>
+                                <li>Korupsi dan penyalahgunaan kekuasaan</li>
+                                <li>Konflik SARA (Suku, Agama, Ras, Antar golongan)</li>
+                                <li>Pengaruh budaya asing yang negatif</li>
+                                <li>Kesenjangan sosial ekonomi</li>
+                            </ul>
+
+                            <div class="example-box">
+                                <p><strong>Upaya Mempertahankan Pancasila:</strong></p>
+                                <ul>
+                                    <li>Mengamalkan nilai-nilai Pancasila dalam kehidupan sehari-hari</li>
+                                    <li>Menolak paham yang bertentangan dengan Pancasila</li>
+                                    <li>Menjaga toleransi dan persatuan</li>
+                                    <li>Aktif dalam kegiatan kemasyarakatan</li>
+                                    <li>Menjadi contoh generasi penerus bangsa yang baik</li>
+                                </ul>
+                            </div>
+
+                            <!-- KUIS PER BAB -->
+                            <div class="bab-quiz-section">
+                                <div class="quiz-status" id="quiz-status-ppkn-9-1">
+                                    <i class="fas fa-trophy"></i>
+                                    <span>Nilai Kuis: <strong id="quiz-score-ppkn-9-1">-</strong></span>
+                                </div>
+                                <div class="quiz-actions">
+                                    <button class="btn-quiz-start" onclick="startBabQuiz('ppkn', 9, 1)">
+                                        <i class="fas fa-play-circle"></i> Kerjakan Kuis Bab 1
+                                    </button>
+                                    <button class="btn-quiz-detail" onclick="showQuizDetails('ppkn', 9, 1)">
+                                        <i class="fas fa-info-circle"></i> Detail Kuis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-primary" onclick="markAsComplete('ppkn', '9', '1')">
+                            <i class="fas fa-check"></i> Tandai Selesai
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bab 2 Kelas 9 -->
+                <div class="bab-card">
+                    <div class="bab-header" onclick="toggleBab(this)">
+                        <div class="bab-title">
+                            <span class="bab-number">02</span>
+                            <div>
+                                <h3>Harmoni Keberagaman Masyarakat Indonesia</h3>
+                                <p>Bhinneka Tunggal Ika dalam keberagaman</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="bab-content">
+                        <div class="materi-text">
+                            <h4>Keberagaman dalam Masyarakat Indonesia</h4>
+                            <p>Indonesia adalah negara dengan keberagaman yang sangat tinggi. Keberagaman ini meliputi:</p>
+                            
+                            <p><strong>1. Keberagaman Suku Bangsa</strong></p>
+                            <ul>
+                                <li>Lebih dari 300 suku bangsa</li>
+                                <li>Contoh: Jawa, Sunda, Batak, Minang, Dayak, Papua, dll</li>
+                                <li>Setiap suku memiliki adat istiadat dan budaya yang unik</li>
+                            </ul>
+
+                            <p><strong>2. Keberagaman Agama</strong></p>
+                            <ul>
+                                <li>6 agama yang diakui: Islam, Kristen, Katolik, Hindu, Buddha, Konghucu</li>
+                                <li>Setiap agama memiliki hak yang sama</li>
+                                <li>Kebebasan beribadah dijamin oleh negara</li>
+                            </ul>
+
+                            <p><strong>3. Keberagaman Bahasa</strong></p>
+                            <ul>
+                                <li>Lebih dari 700 bahasa daerah</li>
+                                <li>Bahasa Indonesia sebagai bahasa persatuan</li>
+                                <li>Bahasa daerah sebagai kekayaan budaya</li>
+                            </ul>
+
+                            <p><strong>4. Keberagaman Budaya</strong></p>
+                            <ul>
+                                <li>Tarian, lagu, pakaian adat yang beragam</li>
+                                <li>Rumah adat dan senjata tradisional</li>
+                                <li>Upacara adat dan tradisi lokal</li>
+                            </ul>
+
+                            <h4>Makna Bhinneka Tunggal Ika</h4>
+                            <p>"Bhinneka Tunggal Ika" berarti "berbeda-beda tetapi tetap satu". Semboyan ini menunjukkan bahwa meskipun Indonesia memiliki banyak perbedaan, namun tetap satu kesatuan sebagai bangsa Indonesia.</p>
+
+                            <h4>Strategi Menjaga Harmoni</h4>
+                            <ul>
+                                <li><strong>Toleransi:</strong> Menghormati perbedaan dan tidak memaksakan kehendak</li>
+                                <li><strong>Dialog:</strong> Menyelesaikan perbedaan dengan musyawarah</li>
+                                <li><strong>Kerjasama:</strong> Gotong royong tanpa membedakan latar belakang</li>
+                                <li><strong>Empati:</strong> Memahami dan merasakan apa yang dirasakan orang lain</li>
+                            </ul>
+
+                            <div class="example-box">
+                                <p><strong>Contoh Harmoni Keberagaman:</strong></p>
+                                <ul>
+                                    <li>Perayaan hari raya bersama tanpa memandang agama</li>
+                                    <li>Kerja sama antar umat beragama dalam kegiatan sosial</li>
+                                    <li>Pentas budaya dari berbagai daerah</li>
+                                    <li>Pernikahan antar suku yang saling menghormati adat</li>
+                                    <li>Bergotong royong membersihkan lingkungan bersama</li>
+                                </ul>
+                            </div>
+
+                            <!-- KUIS PER BAB -->
+                            <div class="bab-quiz-section">
+                                <div class="quiz-status" id="quiz-status-ppkn-9-2">
+                                    <i class="fas fa-trophy"></i>
+                                    <span>Nilai Kuis: <strong id="quiz-score-ppkn-9-2">-</strong></span>
+                                </div>
+                                <div class="quiz-actions">
+                                    <button class="btn-quiz-start" onclick="startBabQuiz('ppkn', 9, 2)">
+                                        <i class="fas fa-play-circle"></i> Kerjakan Kuis Bab 2
+                                    </button>
+                                    <button class="btn-quiz-detail" onclick="showQuizDetails('ppkn', 9, 2)">
+                                        <i class="fas fa-info-circle"></i> Detail Kuis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-primary" onclick="markAsComplete('ppkn', '9', '2')">
+                            <i class="fas fa-check"></i> Tandai Selesai
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bab 3 Kelas 9 -->
+                <div class="bab-card">
+                    <div class="bab-header" onclick="toggleBab(this)">
+                        <div class="bab-title">
+                            <span class="bab-number">03</span>
+                            <div>
+                                <h3>Bela Negara dalam Konteks NKRI</h3>
+                                <p>Wujud cinta tanah air dan pembelaan negara</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="bab-content">
+                        <div class="materi-text">
+                            <h4>Pengertian Bela Negara</h4>
+                            <p>Bela negara adalah sikap dan perilaku warga negara yang dijiwai oleh kecintaannya kepada Negara Kesatuan Republik Indonesia berdasarkan Pancasila dan UUD 1945 dalam menjamin kelangsungan hidup bangsa dan negara.</p>
+                            
+                            <h4>Dasar Hukum Bela Negara</h4>
+                            <ul>
+                                <li>UUD 1945 Pasal 27 Ayat (3): "Setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara"</li>
+                                <li>UUD 1945 Pasal 30: Mengatur hak dan kewajiban warga negara dalam usaha pertahanan dan keamanan negara</li>
+                                <li>UU No. 3 Tahun 2002 tentang Pertahanan Negara</li>
+                            </ul>
+
+                            <h4>Bentuk-Bentuk Bela Negara</h4>
+                            <p><strong>1. Bela Negara Fisik</strong></p>
+                            <ul>
+                                <li>Mengikuti pendidikan dasar kemiliteran (wajib militer jika diberlakukan)</li>
+                                <li>Menjadi anggota TNI atau Polri</li>
+                                <li>Ikut serta dalam operasi pertahanan negara</li>
+                            </ul>
+
+                            <p><strong>2. Bela Negara Non-Fisik</strong></p>
+                            <ul>
+                                <li>Belajar dengan giat untuk mencerdaskan bangsa</li>
+                                <li>Melestarikan budaya Indonesia</li>
+                                <li>Mencintai produk dalam negeri</li>
+                                <li>Membayar pajak tepat waktu</li>
+                                <li>Menjaga kebersihan dan kelestarian lingkungan</li>
+                                <li>Taat hukum dan peraturan yang berlaku</li>
+                            </ul>
+
+                            <h4>Unsur-Unsur Bela Negara</h4>
+                            <ul>
+                                <li>Cinta tanah air</li>
+                                <li>Kesadaran berbangsa dan bernegara</li>
+                                <li>Yakin pada Pancasila sebagai ideologi negara</li>
+                                <li>Rela berkorban untuk bangsa dan negara</li>
+                                <li>Memiliki kemampuan awal bela negara</li>
+                            </ul>
+
+                            <h4>Ancaman terhadap NKRI</h4>
+                            <p><strong>1. Ancaman Militer:</strong> Agresi, pelanggaran wilayah, spionase</p>
+                            <p><strong>2. Ancaman Non-Militer:</strong></p>
+                            <ul>
+                                <li>Ideologi: Paham yang bertentangan dengan Pancasila</li>
+                                <li>Politik: Disintegrasi bangsa, separatisme</li>
+                                <li>Ekonomi: Ketergantungan ekonomi, hutang luar negeri</li>
+                                <li>Sosial Budaya: Degradasi moral, lunturnya nilai budaya</li>
+                                <li>Teknologi: Penyalahgunaan teknologi, cyber crime</li>
+                                <li>Keamanan: Terorisme, narkoba, korupsi</li>
+                            </ul>
+
+                            <div class="example-box">
+                                <p><strong>Contoh Bela Negara bagi Pelajar:</strong></p>
+                                <ul>
+                                    <li>Belajar dengan sungguh-sungguh dan meraih prestasi</li>
+                                    <li>Mengikuti upacara bendera dengan khidmat</li>
+                                    <li>Menjaga nama baik sekolah dan bangsa</li>
+                                    <li>Menghormati guru dan orang tua</li>
+                                    <li>Tidak terlibat tawuran dan narkoba</li>
+                                    <li>Melestarikan budaya daerah</li>
+                                    <li>Menggunakan produk Indonesia</li>
+                                    <li>Menjaga kebersihan dan keindahan lingkungan sekolah</li>
+                                </ul>
+                            </div>
+
+                            <!-- KUIS PER BAB -->
+                            <div class="bab-quiz-section">
+                                <div class="quiz-status" id="quiz-status-ppkn-9-3">
+                                    <i class="fas fa-trophy"></i>
+                                    <span>Nilai Kuis: <strong id="quiz-score-ppkn-9-3">-</strong></span>
+                                </div>
+                                <div class="quiz-actions">
+                                    <button class="btn-quiz-start" onclick="startBabQuiz('ppkn', 9, 3)">
+                                        <i class="fas fa-play-circle"></i> Kerjakan Kuis Bab 3
+                                    </button>
+                                    <button class="btn-quiz-detail" onclick="showQuizDetails('ppkn', 9, 3)">
+                                        <i class="fas fa-info-circle"></i> Detail Kuis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-primary" onclick="markAsComplete('ppkn', '9', '3')">
+                            <i class="fas fa-check"></i> Tandai Selesai
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Latihan Soal Section -->
+        <section id="latihan-content" class="latihan-content">
+            <div class="latihan-header">
+                <h2><i class="fas fa-pencil-alt"></i> Latihan Soal</h2>
+                <p>Asah kemampuanmu dengan latihan soal tambahan</p>
+            </div>
+
+            <div class="coming-soon-card">
+                <i class="fas fa-tools"></i>
+                <h3>Segera Hadir!</h3>
+                <p>Fitur latihan soal sedang dalam pengembangan</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Quiz Modal -->
+    <div id="quiz-modal" class="modal">
+        <div class="modal-content quiz-modal-content">
+            <div class="quiz-modal-header">
+                <h3 id="quiz-title">Kuis PPKn</h3>
+                <div class="quiz-timer">
+                    <i class="fas fa-clock"></i>
+                    <span id="quiz-timer">00:00</span>
+                </div>
+                <button class="modal-close" onclick="closeQuizModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="quiz-modal-body" id="quiz-container">
+                <!-- Quiz content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Detail Modal -->
+    <div id="quiz-detail-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="quiz-detail-title">Detail Kuis</h2>
+                <button class="modal-close" onclick="closeQuizDetail()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="quiz-detail-content">
+                    <!-- Detail kuis akan dimuat di sini -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Edu<span class="logo-highlight">Nusantara</span></span>
+                </div>
+                <p>Platform pembelajaran SMP terdepan dengan teknologi terkini.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navigasi</h4>
+                <ul>
+                    <li><a href="index.html">Dashboard</a></li>
+                    <li><a href="matematika.html">Matematika</a></li>
+                    <li><a href="ppkn.html">PPKn</a></li>
+                    <li><a href="profile.html">Profil</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Kontak</h4>
+                <p><i class="fas fa-envelope"></i> support@edunusantara.sch.id</p>
+                <p><i class="fas fa-phone"></i> (021) 1234-5678</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 EduNusantara. Hak cipta dilindungi undang-undang.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Current selected class
+        let currentClass = 7;
+        let currentTab = 'materi';
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Setup theme
+            const savedTheme = localStorage.getItem('edunusantara_theme') || 'dark';
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-mode');
+            }
+            
+            const themeToggle = document.getElementById('theme-toggle');
+            if (themeToggle) {
+                const icon = themeToggle.querySelector('i');
+                icon.className = savedTheme === 'light' ? 'fas fa-sun' : 'fas fa-moon';
+                
+                themeToggle.addEventListener('click', function() {
+                    const isLightMode = document.body.classList.toggle('light-mode');
+                    const icon = this.querySelector('i');
+                    
+                    if (isLightMode) {
+                        icon.className = 'fas fa-sun';
+                        localStorage.setItem('edunusantara_theme', 'light');
+                    } else {
+                        icon.className = 'fas fa-moon';
+                        localStorage.setItem('edunusantara_theme', 'dark');
+                    }
+                });
+            }
+
+            // Initialize first class
+            switchClass(7);
+            updateBabQuizScores('ppkn', 7);
+        });
+
+        // Update quiz scores display
+        function updateBabQuizScores(subject, kelas) {
+            for (let bab = 1; bab <= 3; bab++) {
+                const scoreElement = document.getElementById(`quiz-score-${subject}-${kelas}-${bab}`);
+                const quizData = window.appData?.quizBabScores?.[subject]?.[`kelas${kelas}`]?.[`bab${bab}`];
+                
+                if (scoreElement && quizData && quizData.score !== undefined) {
+                    scoreElement.textContent = `${quizData.score}/100`;
+                    scoreElement.style.color = quizData.score >= 60 ? 'var(--success)' : 'var(--danger)';
+                    
+                    const statusElement = document.getElementById(`quiz-status-${subject}-${kelas}-${bab}`);
+                    if (statusElement) {
+                        if (quizData.score >= 60) {
+                            statusElement.classList.add('passed');
+                        } else {
+                            statusElement.classList.add('failed');
+                        }
+                    }
+                } else if (scoreElement) {
+                    scoreElement.textContent = '-';
+                    scoreElement.style.color = 'var(--text-tertiary)';
+                }
+            }
+        }
+    </script>
+</body>
+</html>

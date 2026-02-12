@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduNusantara - Profil Pengguna</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-area">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-brand">Edu<span class="logo-highlight">Nusantara</span></span>
+                        <span class="logo-tagline">Platform SMP</span>
+                    </div>
+                </a>
+            </div>
+
+            <ul class="nav-main-menu">
+                <li><a href="index.html" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a></li>
+                <li><a href="matematika.html" class="nav-link">
+                    <i class="fas fa-calculator"></i>
+                    <span>Matematika</span>
+                </a></li>
+                <li><a href="ppkn.html" class="nav-link">
+                    <i class="fas fa-landmark"></i>
+                    <span>PPKn</span>
+                </a></li>
+                <li><a href="fungames.html" class="nav-link">
+                    <i class="fas fa-gamepad"></i>
+                    <span>Fun Games</span>
+                </a></li>
+                <li><a href="profile.html" class="nav-link active">
+                    <i class="fas fa-user"></i>
+                    <span>Profil</span>
+                </a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="btn-notification" id="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">0</span>
+                </button>
+                <button class="theme-toggle" id="theme-toggle">
+                    <i class="fas fa-sun"></i>
+                </button>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <section id="profile" class="page active">
+            <div class="page-header">
+                <h1><i class="fas fa-user-circle"></i> Profil Pengguna</h1>
+                <p class="page-subtitle">Kelola informasi dan lihat pencapaian belajar Anda</p>
+            </div>
+
+            <div class="profile-layout">
+                <!-- Sidebar Profil -->
+                <div class="profile-sidebar">
+                    <div class="profile-card">
+                        <div class="profile-avatar">
+                            <div class="avatar-wrapper">
+                                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=SiswaEduNusantara" 
+                                     alt="Avatar" 
+                                     class="avatar-img"
+                                     id="user-avatar">
+                                <button class="avatar-edit-btn" id="edit-avatar-btn">
+                                    <i class="fas fa-camera"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <h2 id="profile-name">Siswa EduNusantara</h2>
+                        <p class="profile-email" id="profile-email">siswa@edunusantara.id</p>
+                        <p class="profile-class">
+                            <i class="fas fa-graduation-cap"></i> 
+                            Kelas <span id="user-class">XII</span>
+                        </p>
+                        <p class="profile-major">
+                            <i class="fas fa-book"></i> 
+                            <span id="user-major">Ilmu Pengetahuan Alam</span>
+                        </p>
+                        
+                        <div class="profile-actions">
+                            <button class="btn btn-edit-profile" id="edit-profile-btn">
+                                <i class="fas fa-edit"></i> Edit Profil
+                            </button>
+                            <button class="btn btn-logout">
+                                <i class="fas fa-sign-out-alt"></i> Keluar
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Progress Ring -->
+                    <div class="progress-ring-container">
+                        <div class="progress-ring">
+                            <svg width="120" height="120">
+                                <circle class="progress-ring-bg" cx="60" cy="60" r="52"></circle>
+                                <circle class="progress-ring-circle" cx="60" cy="60" r="52"></circle>
+                            </svg>
+                            <div class="progress-text">
+                                <span id="progress-percent">0%</span>
+                                <small>Progress Total</small>
+                            </div>
+                        </div>
+                        <p class="progress-label">
+                            <i class="fas fa-chart-line"></i>
+                            Progress Pembelajaran
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Konten Utama -->
+                <div class="profile-content">
+                    <!-- Tab Navigation -->
+                    <div class="profile-tabs">
+                        <button class="tab-btn active" data-tab="overview">
+                            <i class="fas fa-chart-pie"></i> Ringkasan
+                        </button>
+                        <button class="tab-btn" data-tab="achievements">
+                            <i class="fas fa-trophy"></i> Pencapaian
+                        </button>
+                        <button class="tab-btn" data-tab="stats">
+                            <i class="fas fa-chart-bar"></i> Statistik
+                        </button>
+                        <button class="tab-btn" data-tab="courses">
+                            <i class="fas fa-book-open"></i> Mata Pelajaran
+                        </button>
+                    </div>
+
+                    <!-- Tab Content -->
+                    <div class="tab-content">
+                        <!-- Overview Tab -->
+                        <div class="tab-pane active" id="overview-tab">
+                            <div class="overview-grid">
+                                <div class="stat-card">
+                                    <div class="stat-icon" style="background: #4CAF50;">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3>Materi Selesai</h3>
+                                        <p class="stat-value" id="completed-lessons">0/6</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="stat-card">
+                                    <div class="stat-icon" style="background: #2196F3;">
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3>Nilai Rata-rata</h3>
+                                        <p class="stat-value" id="avg-score">0.0</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="stat-card">
+                                    <div class="stat-icon" style="background: #FF9800;">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3>Waktu Belajar</h3>
+                                        <p class="stat-value" id="study-hours">0 jam</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="stat-card">
+                                    <div class="stat-icon" style="background: #9C27B0;">
+                                        <i class="fas fa-calendar-check"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3>Hari Berturut-turut</h3>
+                                        <p class="stat-value" id="streak-days">0 hari</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="recent-activity">
+                                <h3><i class="fas fa-history"></i> Aktivitas Terbaru</h3>
+                                <div class="activity-list" id="activity-list">
+                                    <div class="activity-item">
+                                        <i class="fas fa-book activity-icon math"></i>
+                                        <div class="activity-details">
+                                            <p>Menyelesaikan materi "Aljabar"</p>
+                                            <small class="activity-time">2 jam yang lalu</small>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <i class="fas fa-flag activity-icon ppkn"></i>
+                                        <div class="activity-details">
+                                            <p>Mengikuti kuis "Pancasila"</p>
+                                            <small class="activity-time">Kemarin</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Achievements Tab -->
+                        <div class="tab-pane" id="achievements-tab">
+                            <div class="achievement-header">
+                                <h3>Pencapaian Belajar</h3>
+                                <p class="achievement-subtitle">Kumpulkan semua pencapaian untuk meningkatkan level!</p>
+                            </div>
+                            
+                            <div class="achievement-grid" id="achievement-container">
+                                <div class="achievement-item unlocked">
+                                    <div class="achievement-icon">
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <h4>Pemula</h4>
+                                    <p>Menyelesaikan materi pertama</p>
+                                    <span class="achievement-date">25 Mar 2024</span>
+                                </div>
+                                
+                                <div class="achievement-item locked">
+                                    <div class="achievement-icon">
+                                        <i class="fas fa-book"></i>
+                                    </div>
+                                    <h4>Rajin Belajar</h4>
+                                    <p>Belajar selama 10 jam</p>
+                                    <span class="achievement-progress">40%</span>
+                                </div>
+                                
+                                <div class="achievement-item locked">
+                                    <div class="achievement-icon">
+                                        <i class="fas fa-percentage"></i>
+                                    </div>
+                                    <h4>Nilai Sempurna</h4>
+                                    <p>Dapat nilai 100 pada kuis</p>
+                                    <span class="achievement-progress">0%</span>
+                                </div>
+                                
+                                <div class="achievement-item locked">
+                                    <div class="achievement-icon">
+                                        <i class="fas fa-graduation-cap"></i>
+                                    </div>
+                                    <h4>Lulus Semua</h4>
+                                    <p>Selesaikan semua materi</p>
+                                    <span class="achievement-progress">0%</span>
+                                </div>
+                                
+                                <div class="achievement-item locked">
+                                    <div class="achievement-icon">
+                                        <i class="fas fa-bolt"></i>
+                                    </div>
+                                    <h4>Petir</h4>
+                                    <p>Belajar 7 hari berturut-turut</p>
+                                    <span class="achievement-progress">0%</span>
+                                </div>
+                                
+                                <div class="achievement-item locked">
+                                    <div class="achievement-icon">
+                                        <i class="fas fa-gamepad"></i>
+                                    </div>
+                                    <h4>Pemenang Game</h4>
+                                    <p>Menangkan 5 game edukasi</p>
+                                    <span class="achievement-progress">0%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Stats Tab -->
+                        <div class="tab-pane" id="stats-tab">
+                            <div class="stats-container">
+                                <div class="chart-container">
+                                    <h3>Progress per Mata Pelajaran</h3>
+                                    <div class="chart-bar">
+                                        <div class="chart-label">
+                                            <span>Matematika</span>
+                                            <span id="math-progress">0%</span>
+                                        </div>
+                                        <div class="chart-progress">
+                                            <div class="chart-fill math-fill" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="chart-bar">
+                                        <div class="chart-label">
+                                            <span>PPKn</span>
+                                            <span id="ppkn-progress">0%</span>
+                                        </div>
+                                        <div class="chart-progress">
+                                            <div class="chart-fill ppkn-fill" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="learning-stats">
+                                    <h3>Statistik Detail</h3>
+                                    <div class="stats-detail">
+                                        <div class="stat-row">
+                                            <span><i class="fas fa-check-circle math"></i> Matematika Selesai:</span>
+                                            <strong id="math-completed">0/3 materi</strong>
+                                        </div>
+                                        <div class="stat-row">
+                                            <span><i class="fas fa-check-circle ppkn"></i> PPKn Selesai:</span>
+                                            <strong id="ppkn-completed">0/3 materi</strong>
+                                        </div>
+                                        <div class="stat-row">
+                                            <span><i class="fas fa-percentage"></i> Nilai Tertinggi:</span>
+                                            <strong id="highest-score">0</strong>
+                                        </div>
+                                        <div class="stat-row">
+                                            <span><i class="fas fa-bolt"></i> Streak Terpanjang:</span>
+                                            <strong id="longest-streak">0 hari</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Courses Tab -->
+                        <div class="tab-pane" id="courses-tab">
+                            <div class="courses-grid">
+                                <div class="course-card math">
+                                    <div class="course-header">
+                                        <i class="fas fa-calculator"></i>
+                                        <h3>Matematika</h3>
+                                    </div>
+                                    <div class="course-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill math-fill" style="width: 0%"></div>
+                                        </div>
+                                        <span class="progress-text">0% Selesai</span>
+                                    </div>
+                                    <ul class="course-stats">
+                                        <li><i class="fas fa-book"></i> <span id="math-materials">0/3</span> Materi</li>
+                                        <li><i class="fas fa-question-circle"></i> <span id="math-quizzes">0</span> Kuis</li>
+                                        <li><i class="fas fa-star"></i> Rata-rata: <span id="math-average">0</span></li>
+                                    </ul>
+                                    <a href="matematika.html" class="btn btn-course">
+                                        <i class="fas fa-play"></i> Lanjut Belajar
+                                    </a>
+                                </div>
+                                
+                                <div class="course-card ppkn">
+                                    <div class="course-header">
+                                        <i class="fas fa-landmark"></i>
+                                        <h3>PPKn</h3>
+                                    </div>
+                                    <div class="course-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill ppkn-fill" style="width: 0%"></div>
+                                        </div>
+                                        <span class="progress-text">0% Selesai</span>
+                                    </div>
+                                    <ul class="course-stats">
+                                        <li><i class="fas fa-book"></i> <span id="ppkn-materials">0/3</span> Materi</li>
+                                        <li><i class="fas fa-question-circle"></i> <span id="ppkn-quizzes">0</span> Kuis</li>
+                                        <li><i class="fas fa-star"></i> Rata-rata: <span id="ppkn-average">0</span></li>
+                                    </ul>
+                                    <a href="ppkn.html" class="btn btn-course">
+                                        <i class="fas fa-play"></i> Lanjut Belajar
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Notification Panel -->
+    <div class="notification-panel" id="notification-panel">
+        <div class="notification-header">
+            <h3>Notifikasi</h3>
+            <button id="close-notifications" class="close-btn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="notifications-list">
+            <div class="notification-item new">
+                <div class="notification-icon" style="background: rgba(0, 188, 212, 0.1); color: var(--secondary);">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="notification-content">
+                    <h4>Selamat datang kembali!</h4>
+                    <p>Lanjutkan pembelajaran Anda hari ini</p>
+                    <small>Baru saja</small>
+                </div>
+            </div>
+        </div>
+        <div class="notification-footer">
+            <button id="mark-all-read" class="btn-small">Tandai semua telah dibaca</button>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal" id="editProfileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-edit"></i> Edit Profil</h2>
+                <button class="modal-close" id="closeModalBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="profileForm">
+                    <div class="form-group">
+                        <label for="editName"><i class="fas fa-user"></i> Nama Lengkap</label>
+                        <input type="text" id="editName" class="form-input" placeholder="Masukkan nama lengkap">
+                    </div>
+                    <div class="form-group">
+                        <label for="editEmail"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="editEmail" class="form-input" placeholder="Masukkan email">
+                    </div>
+                    <div class="form-group">
+                        <label for="editClass"><i class="fas fa-graduation-cap"></i> Kelas</label>
+                        <select id="editClass" class="form-input">
+                            <option value="X">Kelas X</option>
+                            <option value="XI">Kelas XI</option>
+                            <option value="XII" selected>Kelas XII</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editMajor"><i class="fas fa-book"></i> Jurusan</label>
+                        <select id="editMajor" class="form-input">
+                            <option value="IPA">Ilmu Pengetahuan Alam</option>
+                            <option value="IPS">Ilmu Pengetahuan Sosial</option>
+                            <option value="Bahasa">Bahasa dan Budaya</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelEditBtn">Batal</button>
+                <button class="btn btn-primary" id="saveProfileBtn">Simpan Perubahan</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
